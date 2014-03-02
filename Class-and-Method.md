@@ -76,6 +76,33 @@ Nginx::HTTP_GATEWAY_TIME_OUT|
 Nginx::HTTP_INSUFFICIENT_STORAGE|
 
 ## Nginx::Request
+### Method
+#### Nginx::Request#content_type=
+#### Nginx::Request#content_type
+#### Nginx::Request#request_line
+#### Nginx::Request#request_line=
+#### Nginx::Request#uri
+#### Nginx::Request#uri=
+#### Nginx::Request#unparsed_uri
+#### Nginx::Request#unparsed_uri=
+#### Nginx::Request#method
+#### Nginx::Request#method=
+#### Nginx::Request#protocol
+#### Nginx::Request#protocol=
+#### Nginx::Request#args
+#### Nginx::Request#args=
+#### Nginx::Request#var
+#### Nginx::Request#headers_in[]
+#### Nginx::Request#headers_in[]=
+#### Nginx::Request#headers_in.all
+#### Nginx::Request#headers_out[]
+#### Nginx::Request#headers_out[]=
+#### Nginx::Request#headers_out.all
+#### Nginx::Request#hostname
+#### Nginx::Request#filename
+#### Nginx::Request#user
 ## Nginx::Server
 ## Nginx::Connection
 ## Nginx::Var
+## Nginx::Headers_in
+## Nginx::Headers_out
