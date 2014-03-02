@@ -17,8 +17,8 @@ location /hello {
 ```nginx
 location /hello {
     mruby_content_handler_code '
-        Apache.rputs "hello"
-        Apache.echo "world!"
+        Nginx.rputs "hello"
+        Nginx.echo "world!"
     ';
 }
 ```
