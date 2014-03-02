@@ -124,7 +124,7 @@ Apache.echo "$http_host variable is #{v.http_host}"
 set nginx variables
 ```ruby
 v = Nginx::Var
-v.set "args", new_args
+v.set "backend", "http://192.168.0.9/"
 ```
 ##### refs: nginx core variables
 variables| | | |
