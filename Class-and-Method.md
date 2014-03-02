@@ -13,7 +13,19 @@ end
 ## Nginx Class
 ### Method
 #### Nginx.rputs
+create response text
+```ruby
+Nginx.rputs "hello ngx_mruby world!"
+```
 #### Nginx.echo
+create response text is terminated with a newline
+```ruby
+Nginx.echo "hello ngx_mruby world!"
+```
+is equal
+```ruby
+Nginx.rputs "hello ngx_mruby world!¥n"
+```
 #### Nginx.send_header
 #### Nginx.return
 #### Nginx.errlogger
