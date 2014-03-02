@@ -34,7 +34,7 @@ return Nginx::HTTP_SERVICE_UNAVAILABLE
 #### Nginx.send_header
 alias ``Nginx.return``
 #### Nginx.errlogger
-logging to error.log with [log priority]()
+logging to error.log with [log priority](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-const-for-log)
 ```ruby
 Nginx.errlogger Nginx::LOG_ERR, "ngx_mruby error!"
 ```
