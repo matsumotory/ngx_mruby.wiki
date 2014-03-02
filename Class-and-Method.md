@@ -115,6 +115,17 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|
 ## Nginx::Var Class
 ### Method
 #### Nginx::Var#method_missing
+get nginx variables
+```ruby
+v = Nginx::Var
+Apache.echo "http_host variable is #{v.http_host}"
+```
+#### Nginx::Var#set
+set nginx variables
+```ruby
+v = Nginx::Var
+v.set "args", new_args
+```
 ##### refs: nginx core variables
 variables| | | |
 ---------|---------------|------------|--------
@@ -134,7 +145,6 @@ connection|connection_requests|nginx_version|hostname
 pid|msec|time_iso8601|time_local
 tcpinfo_rtt|tcpinfo_rttvar|tcpinfo_snd_cwnd|tcpinfo_rcv_space
 
-#### Nginx::Var#set
 ## Nginx::Headers_in Class
 ### Method
 #### Nginx::Headers_in#[]
