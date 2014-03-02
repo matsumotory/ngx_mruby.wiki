@@ -123,6 +123,11 @@ Apache.echo "$http_host variable is #{v.http_host}"
 #### Nginx::Var#set
 set nginx variables
 ```ruby
+# in nginx.conf
+# location /proxy {
+#     proxy_pass http://$backend;
+# }
+
 v = Nginx::Var
 v.set "backend", "http://192.168.0.9/"
 ```
