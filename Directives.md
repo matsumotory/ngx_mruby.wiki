@@ -1,4 +1,4 @@
-## Directive patten
+## Writing Hooks by a Directive
 ### Set file path
 ```nginx
 location /mruby {
