@@ -59,6 +59,14 @@ Nginx.echo Nginx.nginx_version #=> 1.4.4
 Nginx.echo Nginx.configure #=>  --add-module=/home/matsumoto_r/DEV/ngx_mruby --add-module=/home/matsumoto_r/DEV/ngx_mruby/dependence/ngx_devel_kit --prefix=/usr/local/nginx-1.4.4
 ```
 #### Nginx.redirect
+normal redirect
+```ruby
+Nginx.redirect "http://www.yahoo.co.jp", 301
+```
+internal redirect
+```ruby
+Nginx.redirect "/vars"
+```
 #### Nginx.remove_global_variable
 ```ruby
 $a = 1
