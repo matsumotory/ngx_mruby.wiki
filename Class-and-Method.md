@@ -43,11 +43,30 @@ error.log example
 2014/03/03 00:07:09 [error] 37667#0: *2 ngx_mruby error!, client: 192.168.12.9, server: localhost, request: "GET /log-test HTTP/1.1", host: "192.168.12.9:8001"
 ```
 #### Nginx.module_name
+```ruby
+Nginx.echo Nginx.module_name #=> ngx_mruby
+```
 #### Nginx.module_version
+```ruby
+Nginx.echo Nginx.module_version #=> 0.0.1
+```
 #### Nginx.nginx_version
+```ruby
+Nginx.echo Nginx.nginx_version #=> 1.4.4
+```
 #### Nginx.configure
+```ruby
+Nginx.echo Nginx.configure #=>  --add-module=/home/matsumoto_r/DEV/ngx_mruby --add-module=/home/matsumoto_r/DEV/ngx_mruby/dependence/ngx_devel_kit --prefix=/usr/local/nginx-1.4.4
+```
 #### Nginx.redirect
 #### Nginx.remove_global_variable
+```ruby
+$a = 1
+Nginx.echo global_variables #=> [:$stdout, :$$, :$/, :$stdin, :$?, :$a, :$stderr, :$1, :$2, :$3, :$4, :$5, :$6, :$7, :$8, :$9]
+Nginx.remove_global_variable :$a
+Nginx.echo global_variables #=> [:$stdout, :$$, :$/, :$stdin, :$?, :$stderr, :$1, :$2, :$3, :$4, :$5, :$6, :$7, :$8, :$9]
+
+```
 ### Const
 #### Const for log
 Const|Description
