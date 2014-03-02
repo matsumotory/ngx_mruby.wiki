@@ -1,17 +1,18 @@
 ## Writing Hooks by a Directive
-### Set file path
+### General
+#### Set file path
 ```nginx
 location /hello {
     mruby_content_handler /path/to/hello.rb;
 }
 ```
-### Set file path and code cached
+#### Set file path and code cached
 ```nginx
 location /hello {
     mruby_content_handler /path/to/hello.rb cache;
 }
 ```
-### Set inline code and code cached
+#### Set inline code and code cached
 ```nginx
 location /hello {
     mruby_content_handler_code '
@@ -20,7 +21,8 @@ location /hello {
     ';
 }
 ```
-### mruby_set or mruby_set_code
+### Special
+#### mruby_set or mruby_set_code
 These directives are only wrote like following:
 ```nginx
 location /proxy {
@@ -46,7 +48,7 @@ location /proxy {
    ';
 }
 ```
-### mruby_add_handler
+#### mruby_add_handler
 This directive is only wrote like following:
 ```nginx
 location ~ \.rb$ {
