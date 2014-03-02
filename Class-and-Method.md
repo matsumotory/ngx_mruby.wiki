@@ -26,8 +26,12 @@ is equal to
 ```ruby
 Nginx.rputs "hello ngx_mruby world!¥n"
 ```
-#### Nginx.send_header
 #### Nginx.return
+return [nginx status code]()
+```
+return Nginx::HTTP_SERVICE_UNAVAILABLE
+```
+#### Nginx.send_header
 #### Nginx.errlogger
 #### Nginx.module_name
 #### Nginx.module_version
