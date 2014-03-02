@@ -1,5 +1,6 @@
 ## Writing Hooks by a Directive
 ### General
+hook your ruby script each pahses.
 #### Set file path
 ```nginx
 location /hello {
@@ -23,7 +24,7 @@ location /hello {
 ```
 ### Special
 #### mruby_set or mruby_set_code
-These directives are only wrote like following:
+return value from ruby script into nginx variables.These directives are only wrote like following:
 ```nginx
 location /proxy {
     mruby_set $backend /path/to/proxy.rb;
@@ -49,7 +50,7 @@ location /proxy {
 }
 ```
 #### mruby_add_handler
-This directive is only wrote like following:
+run a request file on mruby VM. This directive is only wrote like following:
 ```nginx
 location ~ \.rb$ {
     mruby_add_handler on;
