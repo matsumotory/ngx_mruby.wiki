@@ -102,7 +102,27 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|
 #### Nginx::Request#filename
 #### Nginx::Request#user
 ## Nginx::Server Class
+### Method
+#### Nginx::Server#document_root
+#### Nginx::Server#path
+#### Nginx::Server#realpath_root
 ## Nginx::Connection Class
+### Method
+#### Nginx::Connection#remote_ip
+#### Nginx::Connection#remote_port
+#### Nginx::Connection#local_ip
+#### Nginx::Connection#local_port
 ## Nginx::Var Class
+### Method
+#### Nginx::Var#method_missing
+#### Nginx::Var#set
 ## Nginx::Headers_in Class
+### Method
+#### Nginx::Headers_in#[]
+#### Nginx::Headers_in#[]=
+#### Nginx::Headers_in#all
 ## Nginx::Headers_out Class
+### Method
+#### Nginx::Headers_out#[]
+#### Nginx::Headers_out#[]=
+#### Nginx::Headers_out#all
