@@ -1,18 +1,18 @@
 ## Directive patten
 ### Set file path
-```
+```nginx
 location /mruby {
     mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
 }
 ```
 ### Set file path and code cached
-```
+```nginx
 location /mruby {
     mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
 }
 ```
 ### Set inline code and code cached
-```
+```nginx
 location /hello {
     mruby_content_handler_code '
         Apache.rputs "hello"
