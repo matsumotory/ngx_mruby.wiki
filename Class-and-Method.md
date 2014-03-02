@@ -18,7 +18,7 @@ create response text
 Nginx.rputs "hello ngx_mruby world!"
 ```
 #### Nginx.echo
-create response text is terminated with a newline
+create response text which is terminated with a newline
 ```ruby
 Nginx.echo "hello ngx_mruby world!"
 ```
