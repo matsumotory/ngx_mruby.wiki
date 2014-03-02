@@ -118,7 +118,7 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|
 get nginx variables
 ```ruby
 v = Nginx::Var
-Apache.echo "http_host variable is #{v.http_host}"
+Apache.echo "$http_host variable is #{v.http_host}"
 ```
 #### Nginx::Var#set
 set nginx variables
