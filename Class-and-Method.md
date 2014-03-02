@@ -1,8 +1,8 @@
 # Class for ngx_mruby
-## Kernel
+## Kernel Class
 ### Method
 #### server_name
-## Nginx
+## Nginx Class
 ### Method
 #### Nginx.rputs
 #### Nginx.echo
@@ -75,7 +75,7 @@ Nginx::HTTP_SERVICE_UNAVAILABLE|
 Nginx::HTTP_GATEWAY_TIME_OUT|
 Nginx::HTTP_INSUFFICIENT_STORAGE|
 
-## Nginx::Request
+## Nginx::Request Class
 ### Method
 #### Nginx::Request#content_type=
 #### Nginx::Request#content_type
@@ -101,8 +101,8 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|
 #### Nginx::Request#hostname
 #### Nginx::Request#filename
 #### Nginx::Request#user
-## Nginx::Server
-## Nginx::Connection
-## Nginx::Var
-## Nginx::Headers_in
-## Nginx::Headers_out
+## Nginx::Server Class
+## Nginx::Connection Class
+## Nginx::Var Class
+## Nginx::Headers_in Class
+## Nginx::Headers_out Class
