@@ -59,11 +59,11 @@ Nginx.echo Nginx.nginx_version #=> 1.4.4
 Nginx.echo Nginx.configure #=>  --add-module=/home/matsumoto_r/DEV/ngx_mruby --add-module=/home/matsumoto_r/DEV/ngx_mruby/dependence/ngx_devel_kit --prefix=/usr/local/nginx-1.4.4
 ```
 #### Nginx.redirect
-normal redirect
+normal redirect on mruby_rewrite_handler{,_code} phase
 ```ruby
 Nginx.redirect "http://ngx.mruby.org/", 301
 ```
-internal redirect
+internal redirect on mruby_rewrite_handler{,_code} phase
 ```ruby
 Nginx.redirect "/inter-redirect/"
 ```
