@@ -28,7 +28,7 @@ Nginx.rputs "hello ngx_mruby world!¥n"
 ```
 #### Nginx.return
 return [nginx status code](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-const-for-http-status)
-```
+```ruby
 return Nginx::HTTP_SERVICE_UNAVAILABLE
 ```
 #### Nginx.send_header
