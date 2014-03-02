@@ -2,7 +2,7 @@
 ### Set file path
 ```nginx
 location /mruby {
-    mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
+    mruby_content_handler /usr/local/nginx/html/unified_hello.rb;
 }
 ```
 ### Set file path and code cached
