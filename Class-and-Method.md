@@ -22,7 +22,7 @@ create response text is terminated with a newline
 ```ruby
 Nginx.echo "hello ngx_mruby world!"
 ```
-is equal
+is equal to
 ```ruby
 Nginx.rputs "hello ngx_mruby world!¥n"
 ```
