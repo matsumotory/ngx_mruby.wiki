@@ -24,7 +24,7 @@ location /hello {
 ```
 ### Special
 #### mruby_set or mruby_set_code
-return value from ruby script into nginx variables.These directives are only wrote like following:
+return value from ruby script into nginx variables. These directives are only wrote like following:
 ```nginx
 location /proxy {
     mruby_set $backend /path/to/proxy.rb;
