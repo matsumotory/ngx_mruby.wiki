@@ -1,3 +1,27 @@
+## Directive patten
+### Set file path
+```
+location /mruby {
+    mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
+}
+```
+### Set file path and code cached
+```
+location /mruby {
+    mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
+}
+```
+### Set inline code and code cached
+```
+location /hello {
+    mruby_content_handler_code '
+        Apache.rputs "hello"
+        Apache.echo "world!"
+    ';
+}
+```
+
+## Directives
 Derective                    |Hook Phase               |Description
 -----------------------------|----------------------------|---------------------
 mruby_init |init main configuration phase|write file path in ngxin.conf 
