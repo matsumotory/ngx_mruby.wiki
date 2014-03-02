@@ -1,14 +1,14 @@
 ## Writing Hooks by a Directive
 ### Set file path
 ```nginx
-location /mruby {
-    mruby_content_handler /usr/local/nginx/html/unified_hello.rb;
+location /hello {
+    mruby_content_handler /path/to/hello.rb;
 }
 ```
 ### Set file path and code cached
 ```nginx
-location /mruby {
-    mruby_content_handler /usr/local/nginx/html/unified_hello.rb cache;
+location /hello {
+    mruby_content_handler /path/to/hello.rb cache;
 }
 ```
 ### Set inline code and code cached
@@ -20,7 +20,32 @@ location /hello {
     ';
 }
 ```
-
+### mruby_set or mruby_set_code
+These directives is only wrote like following:
+```
+location /proxy {
+    mruby_set $backend /path/to/proxy.rb;
+}
+```
+or
+```
+location /proxy {
+    mruby_set $backend /path/to/proxy.rb cache;
+}
+```
+or
+```
+location /proxy {
+    mruby_set_code $backend '
+        backends = [
+          "test1.example.com",
+          "test2.example.com",
+          "test3.example.com",
+        ]
+        backends[rand(backends.length)]
+   ';
+}
+```
 ## Directives
 Derective                    |Hook Phase               |Description
 -----------------------------|----------------------------|---------------------
