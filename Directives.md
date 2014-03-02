@@ -21,20 +21,20 @@ location /hello {
 }
 ```
 ### mruby_set or mruby_set_code
-These directives is only wrote like following:
-```
+These directives are only wrote like following:
+```nginx
 location /proxy {
     mruby_set $backend /path/to/proxy.rb;
 }
 ```
 or
-```
+```nginx
 location /proxy {
     mruby_set $backend /path/to/proxy.rb cache;
 }
 ```
 or
-```
+```nginx
 location /proxy {
     mruby_set_code $backend '
         backends = [
