@@ -2,6 +2,14 @@
 ## Kernel Class
 ### Method
 #### server_name
+get server software name
+```ruby
+if server_name == "NGINX"
+  Server = Nginx
+elsif server_name == "Apache" 
+  Server = Apache
+end
+```
 ## Nginx Class
 ### Method
 #### Nginx.rputs
