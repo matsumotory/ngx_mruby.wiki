@@ -46,6 +46,13 @@ location /proxy {
    ';
 }
 ```
+### mruby_add_handler
+This directive is only wrote like following:
+```nginx
+location ~ \.rb$ {
+    mruby_add_handler on;
+}
+```
 ## Directives
 Derective                    |Hook Phase               |Description
 -----------------------------|----------------------------|---------------------
