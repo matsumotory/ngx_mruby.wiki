@@ -61,11 +61,11 @@ Nginx.echo Nginx.configure #=>  --add-module=/home/matsumoto_r/DEV/ngx_mruby --a
 #### Nginx.redirect
 normal redirect
 ```ruby
-Nginx.redirect "http://www.yahoo.co.jp", 301
+Nginx.redirect "http://ngx.mruby.org/", 301
 ```
 internal redirect
 ```ruby
-Nginx.redirect "/vars"
+Nginx.redirect "/inter-redirect/"
 ```
 #### Nginx.remove_global_variable
 ```ruby
