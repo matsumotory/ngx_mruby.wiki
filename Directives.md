@@ -76,7 +76,5 @@ mruby_log_handler|NGX_HTTP_LOG_PHASE|__[location conf]__ write file path in ngxi
 mruby_log_handler_code|NGX_HTTP_LOG_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
 mruby_set|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write file path in ngxin.conf 
 mruby_set_code|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_header_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
-mruby_header_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_body_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
-mruby_body_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
+mruby_output_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
+mruby_output_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
