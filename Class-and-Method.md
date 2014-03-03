@@ -141,18 +141,62 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|507
 ## Nginx::Request Class
 ### Method
 #### Nginx::Request#content_type=
+```ruby
+r = Nginx::Request.new
+r.content_type = "text/plain"
+```
+```bash
+$ curl -v http://127.0.0.1/
+< Content-Type: text/plain
+```
 #### Nginx::Request#content_type
+```ruby
+r = Nginx::Request.new
+r.content_type = "text/plain"
+Nginx.echo r.content_type #=> text/plain
+```
 #### Nginx::Request#request_line
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.request_line #=> GET /hello?a=1 HTTP/1.1
+```
 #### Nginx::Request#request_line=
+set string to reqeust_line
 #### Nginx::Request#uri
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.uri #=> /hello
+```
 #### Nginx::Request#uri=
 #### Nginx::Request#unparsed_uri
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.unparsed_uri #=> /hello?a=1
+```
 #### Nginx::Request#unparsed_uri=
 #### Nginx::Request#method
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.method #=> GET
+```
 #### Nginx::Request#method=
 #### Nginx::Request#protocol
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.protocol #=> HTTP/1.1
+```
 #### Nginx::Request#protocol=
 #### Nginx::Request#args
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.args #=> a=1
+```
 #### Nginx::Request#args=
 #### Nginx::Request#var
 #### Nginx::Request#headers_in[]
@@ -162,8 +206,23 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|507
 #### Nginx::Request#headers_out[]=
 #### Nginx::Request#headers_out.all
 #### Nginx::Request#hostname
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.hostname #=> localhost.localdomain
+```
 #### Nginx::Request#filename
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.filename #=> /usr/local/nginx-1.4.4/html/hello
+```
 #### Nginx::Request#user
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1 -u matsumoto_r
+Nginx.echo r.user #=> matsumoto_r
+```
 ## Nginx::Server Class
 ### Method
 #### Nginx::Server#document_root
