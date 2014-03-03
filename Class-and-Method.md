@@ -173,6 +173,7 @@ r = Nginx::Request.new
 Nginx.echo r.uri #=> /hello
 ```
 #### Nginx::Request#uri=
+set string to uri
 #### Nginx::Request#unparsed_uri
 ```ruby
 r = Nginx::Request.new
@@ -181,6 +182,7 @@ r = Nginx::Request.new
 Nginx.echo r.unparsed_uri #=> /hello?a=1
 ```
 #### Nginx::Request#unparsed_uri=
+set string to unparsed_uri
 #### Nginx::Request#method
 ```ruby
 r = Nginx::Request.new
@@ -189,6 +191,7 @@ r = Nginx::Request.new
 Nginx.echo r.method #=> GET
 ```
 #### Nginx::Request#method=
+set string to method
 #### Nginx::Request#protocol
 ```ruby
 r = Nginx::Request.new
@@ -197,6 +200,7 @@ r = Nginx::Request.new
 Nginx.echo r.protocol #=> HTTP/1.1
 ```
 #### Nginx::Request#protocol=
+set string to protocol
 #### Nginx::Request#args
 ```ruby
 r = Nginx::Request.new
@@ -205,7 +209,24 @@ r = Nginx::Request.new
 Nginx.echo r.args #=> a=1
 ```
 #### Nginx::Request#args=
-#### Nginx::Request#var
+set string to args
+#### Nginx::Request#var.method_missing
+get nginx variables
+```ruby
+r = Nginx::Request
+Apache.echo "$http_host core variable is #{r.var.http_host}"
+```
+#### Nginx::Request#var.set
+set nginx variables
+```ruby
+# in nginx.conf
+# location /proxy {
+#     proxy_pass http://$backend;
+# }
+
+r = Nginx::Request
+r.var.set "backend", "http://192.168.0.9/"
+```
 #### Nginx::Request#headers_in[]
 ```ruby
 r = Nginx::Request.new
