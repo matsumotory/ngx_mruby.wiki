@@ -8,6 +8,7 @@
 - [Nginx::Var Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxvar-class)
 - [Nginx::Headers_in Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxheaders_in-class)
 - [Nginx::Headers_out Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxheaders_out-class)
+- [Nginx::Filter Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxfilter-class)
 - [Process Class](https://github.com/iij/mruby-process)
 - [IO Class](https://github.com/iij/mruby-io)
 - [Array Class for pack](https://github.com/iij/mruby-pack)
