@@ -416,10 +416,54 @@ v.set "backend", "http://192.168.0.9/"
 ## Nginx::Headers_in Class
 ### Method
 #### Nginx::Headers_in#[]
+```ruby
+hin = Nginx::Headers_in.new
+Nginx.rputs hin["User-Agent"] #=> curl/7.29.0
+```
 #### Nginx::Headers_in#[]=
+```ruby
+hin = Nginx::Headers_in.new
+
+Nginx.rputs hin["User-Agent"] #=> curl/7.29.0
+hin["User-Agent"] = "test-agent"
+Nginx.rputs hin["User-Agent"] #=> test-agent
+```
 #### Nginx::Headers_in#all
+```ruby
+hin = Nginx::Headers_in.new
+
+hin.all.keys.each do |k|
+  Server.echo "#{k}: #{hin[k]}"
+end
+# => $ curl -v http://192.168.12.9:8001/hello?a=1
+# => Host: 192.168.12.9:8001
+# => User-Agent: curl/7.29.0
+# => Accept: */*
+```
 ## Nginx::Headers_out Class
 ### Method
 #### Nginx::Headers_out#[]
+```ruby
+hout = Nginx::Headers_out.new
+
+hout["X-NGX-MRUBY"] = "support"
+Nginx.rputs hout["X-NGX-MRUBY"] #=> support
+```
 #### Nginx::Headers_out#[]=
+```ruby
+hout = Nginx::Headers_out.new
+
+hout["X-NGX-MRUBY"] = "support"
+Nginx.rputs hout["X-NGX-MRUBY"] #=> support
+```
 #### Nginx::Headers_out#all
+```ruby
+hout = Nginx::Headers_out.new
+
+hout["X-NGX-MRUBY"] = "support"
+hout.all.keys.each do |k|
+  Server.echo "#{k}: #{hout[k]}"
+end
+# => $ curl -v http://192.168.12.9:8001/hello?a=1
+# => X-NGX-MRUBY: support
+```
