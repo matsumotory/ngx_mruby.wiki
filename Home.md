@@ -4,7 +4,7 @@
 
 ※ [hello world simple benchmark, see details of blog entry.](http://blog.matsumoto-r.jp/?p=3974)
 
-# Documents
+## Documents
 - [Directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives)
 - [Class and Method](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method)
 
