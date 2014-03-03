@@ -1,4 +1,5 @@
 # Class for ngx_mruby 
+#### Default
 - [Kernel Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-kernel-class)
 - [Nginx Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-nginx-class)
 - [Nginx::Request Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-nginxrequest-class)
@@ -18,6 +19,10 @@
 - [Userdata Class](https://github.com/matsumoto-r/mruby-userdata)
 - [ngx_mruby Extended Class](https://github.com/matsumoto-r/mruby-ngx-mruby-ext)
 - [OnigRegexp Class and Regexp Engine](https://github.com/mattn/mruby-onig-regexp)
+### Extra(commented out in build_config.rb)
+- [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
+- [Capability Class for Linux Capability](https://github.com/matsumoto-r/mruby-capability)
+- [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
 ## Kernel Class
 ### Method
