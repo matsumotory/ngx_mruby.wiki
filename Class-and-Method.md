@@ -323,14 +323,56 @@ Nginx.echo r.user #=> matsumoto_r
 ## Nginx::Server Class
 ### Method
 #### Nginx::Server#document_root
+```ruby
+s = Nginx::Server.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo s.document_root # => /usr/local/nginx-1.4.4/html
+```
 #### Nginx::Server#path
+```ruby
+s = Nginx::Server.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo s.path # => /usr/local/nginx-1.4.4/html
+```
 #### Nginx::Server#realpath_root
+```ruby
+s = Nginx::Server.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo s.realpath_root # => /usr/local/nginx-1.4.4/html
+```
 ## Nginx::Connection Class
 ### Method
 #### Nginx::Connection#remote_ip
+```ruby
+c = Nginx::Connection.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo c.remote_ip # => 192.168.12.9
+```
 #### Nginx::Connection#remote_port
+```ruby
+c = Nginx::Connection.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo c.remote_ip # => 54430
+```
 #### Nginx::Connection#local_ip
+```ruby
+c = Nginx::Connection.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo c.remote_ip # => 192.168.12.9
+```
 #### Nginx::Connection#local_port
+```ruby
+c = Nginx::Connection.new
+
+# $ curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo c.remote_ip # => 8001
+```
 ## Nginx::Var Class
 ### Method
 #### Nginx::Var#method_missing
