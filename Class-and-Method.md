@@ -492,11 +492,6 @@ $ curl http://127.0.0.1/index.html
 HELLO WORLD
 ```
 #### Nginx::Filter#body=
-```ruby
-f = Nginx::Filter.new
-
-response = f.body
-f.body = response.upcase 
-```
+See ``Nginx::Filter#body``
 #### Nginx::Filter#output
-alias ``Nginx::FIlter#body=``
+alias ``Nginx::Filter#body=``
