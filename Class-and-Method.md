@@ -468,3 +468,32 @@ end
 # => $ curl -v http://192.168.12.9:8001/hello?a=1
 # => X-NGX-MRUBY: support
 ```
+## Nginx::Filter Class
+### Method
+#### Nginx::Filter#body
+index.html
+```
+hello world
+```
+```bash
+$ curl http://127.0.0.1:8001/index.html
+hello world
+```
+output filter by ngx_mruby
+```ruby
+r = Nginx::Request.new
+response = f.body
+f.body = response.upcase 
+```
+```bash
+$ curl http://127.0.0.1:8001/index.html
+HELLO WORLD
+```
+#### Nginx::Filter#output
+```ruby
+r = Nginx::Request.new
+response = f.body
+f.output response.upcase 
+```
+#### Nginx::FIlter#body=
+alias ``Nginx::FIlter#output``
