@@ -1,6 +1,6 @@
 ## Writing Hooks by a Directive
 ### General
-Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives)
+Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives).
 #### Set file path
 ```nginx
 location /hello {
