@@ -7,6 +7,17 @@
 - [Nginx::Var Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-nginxvar-class)
 - [Nginx::Headers_in Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-nginxheaders_in-class)
 - [Nginx::Headers_out Class](https://github.com/matsumoto-r/ngx_mruby/wiki/_preview#wiki-nginxheaders_out-class)
+- [Process Class](https://github.com/iij/mruby-process)
+- [IO Class](https://github.com/iij/mruby-io)
+- [Array Class for pack](https://github.com/iij/mruby-pack)
+- [Digest Class](https://github.com/iij/mruby-digest)
+- [JSON Class](https://github.com/mattn/mruby-json)
+- [Redis Class](https://github.com/matsumoto-r/mruby-redis)
+- [Vedis Class](https://github.com/matsumoto-r/mruby-vedis)
+- [Sleep Class](https://github.com/matsumoto-r/mruby-sleep)
+- [Userdata Class](https://github.com/matsumoto-r/mruby-userdata)
+- [ngx_mruby Extended Class](https://github.com/matsumoto-r/mruby-ngx-mruby-ext)
+- [OnigRegexp Class and Regexp Engine](https://github.com/mattn/mruby-onig-regexp)
 
 ## Kernel Class
 ### Method
