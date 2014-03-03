@@ -152,12 +152,14 @@ $ curl -v http://127.0.0.1/
 #### Nginx::Request#content_type
 ```ruby
 r = Nginx::Request.new
+
 r.content_type = "text/plain"
 Nginx.echo r.content_type #=> text/plain
 ```
 #### Nginx::Request#request_line
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.request_line #=> GET /hello?a=1 HTTP/1.1
 ```
@@ -166,6 +168,7 @@ set string to reqeust_line
 #### Nginx::Request#uri
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.uri #=> /hello
 ```
@@ -173,6 +176,7 @@ Nginx.echo r.uri #=> /hello
 #### Nginx::Request#unparsed_uri
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.unparsed_uri #=> /hello?a=1
 ```
@@ -180,6 +184,7 @@ Nginx.echo r.unparsed_uri #=> /hello?a=1
 #### Nginx::Request#method
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.method #=> GET
 ```
@@ -187,6 +192,7 @@ Nginx.echo r.method #=> GET
 #### Nginx::Request#protocol
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.protocol #=> HTTP/1.1
 ```
@@ -194,17 +200,61 @@ Nginx.echo r.protocol #=> HTTP/1.1
 #### Nginx::Request#args
 ```ruby
 r = Nginx::Request.new
+
 # curl -v http://192.168.12.9:8001/hello?a=1
 Nginx.echo r.args #=> a=1
 ```
 #### Nginx::Request#args=
 #### Nginx::Request#var
 #### Nginx::Request#headers_in[]
+```ruby
+r = Nginx::Request.new
+Nginx.rputs r.headers_in["User-Agent"] #=> curl/7.29.0
+```
 #### Nginx::Request#headers_in[]=
+```ruby
+r = Nginx::Request.new
+
+Nginx.rputs r.headers_in["User-Agent"] #=> curl/7.29.0
+r.headers_in["User-Agent"] = "test-agent"
+Nginx.rputs r.headers_in["User-Agent"] #=> test-agent
+```
 #### Nginx::Request#headers_in.all
+```ruby
+r = Nginx::Request.new
+
+r.headers_in.all.keys.each do |k|
+  Server.echo "#{k}: #{r.headers_in[k]}"
+end
+# => $ curl -v http://192.168.12.9:8001/hello?a=1
+# => Host: 192.168.12.9:8001
+# => User-Agent: curl/7.29.0
+# => Accept: */*
+```
 #### Nginx::Request#headers_out[]
+```ruby
+r = Nginx::Request.new
+
+r.headers_out["X-NGX-MRUBY"] = "support"
+Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> support
+```
 #### Nginx::Request#headers_out[]=
+```ruby
+r = Nginx::Request.new
+
+r.headers_out["X-NGX-MRUBY"] = "support"
+Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> support
+```
 #### Nginx::Request#headers_out.all
+```ruby
+r.headers_out["X-NGX-MRUBY"] = "support"
+
+r.headers_out.all.keys.each do |k|
+  Server.echo "#{k}: #{r.headers_out[k]}"
+end
+# => $ curl -v http://192.168.12.9:8001/hello?a=1
+# => X-NGX-MRUBY: support
+```
 #### Nginx::Request#hostname
 ```ruby
 r = Nginx::Request.new
