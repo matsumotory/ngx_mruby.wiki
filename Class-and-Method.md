@@ -381,17 +381,7 @@ get nginx variables
 v = Nginx::Var
 Apache.echo "$http_host core variable is #{v.http_host}"
 ```
-#### Nginx::Var#set
-set nginx variables
-```ruby
-# in nginx.conf
-# location /proxy {
-#     proxy_pass http://$backend;
-# }
 
-v = Nginx::Var
-v.set "backend", "http://192.168.0.9/"
-```
 ##### refs: nginx core variables
 variables| | | |
 ---------|---------------|------------|--------
@@ -410,6 +400,18 @@ sent_http_keep_alive|sent_http_transfer_encoding|sent_http_cache_control|limit_r
 connection|connection_requests|nginx_version|hostname
 pid|msec|time_iso8601|time_local
 tcpinfo_rtt|tcpinfo_rttvar|tcpinfo_snd_cwnd|tcpinfo_rcv_space
+
+#### Nginx::Var#set
+set nginx variables
+```ruby
+# in nginx.conf
+# location /proxy {
+#     proxy_pass http://$backend;
+# }
+
+v = Nginx::Var
+v.set "backend", "http://192.168.0.9/"
+```
 
 ## Nginx::Headers_in Class
 ### Method
