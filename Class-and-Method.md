@@ -473,27 +473,30 @@ end
 #### Nginx::Filter#body
 index.html
 ```
-hello world
+hello
 ```
+Reuqest to index.html
 ```bash
-$ curl http://127.0.0.1:8001/index.html
-hello world
+$ curl http://127.0.0.1/index.html
+hello
 ```
 output filter by ngx_mruby
 ```ruby
-r = Nginx::Request.new
+f = Nginx::Filter.new
+
+response = f.body
+f.body = (response + " world").upcase 
+```
+```bash
+$ curl http://127.0.0.1/index.html
+HELLO WORLD
+```
+#### Nginx::Filter#body=
+```ruby
+f = Nginx::Filter.new
+
 response = f.body
 f.body = response.upcase 
 ```
-```bash
-$ curl http://127.0.0.1:8001/index.html
-HELLO WORLD
-```
 #### Nginx::Filter#output
-```ruby
-r = Nginx::Request.new
-response = f.body
-f.output response.upcase 
-```
-#### Nginx::FIlter#body=
-alias ``Nginx::FIlter#output``
+alias ``Nginx::FIlter#body=``
