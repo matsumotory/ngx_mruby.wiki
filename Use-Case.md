@@ -1,6 +1,6 @@
 # Use Case
 - [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
-- [Reverse Proxy]()
+- [Reverse Proxy](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-reverse-proxy)
 
 ## Hello world
 #### /path/to/hello.rb
@@ -31,6 +31,7 @@ backends = [
   "127.0.0.1:8002",
   "127.0.0.1:8003",
 ]
+# write algorism for selecting backend
 backends[rand(backends.length)]
 ```
 #### nginx.conf
