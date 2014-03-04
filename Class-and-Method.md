@@ -1,5 +1,5 @@
 # Class for ngx_mruby 
-#### Default
+### Default
 - [Kernel Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-kernel-class)
 - [Nginx Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginx-class)
 - [Nginx::Request Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxrequest-class)
