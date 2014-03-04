@@ -1,5 +1,5 @@
 # Use Case
-- [Hello World]()
+- [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
 
 ## Hello world
 #### /path/to/hello.rb
@@ -10,7 +10,7 @@ Nginx.echo "Hello World"
 #### nginx.conf
 ```nginx
 location /hello {
-    mruby_content_handler /usr/local/nginx/html/hello.rb;
+    mruby_content_handler /path/to/hello.rb;
 }
 ```
 
