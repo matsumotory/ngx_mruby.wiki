@@ -22,7 +22,7 @@ location /hello {
     ';
 }
 ```
-### Special
+### Exceptional
 #### mruby_set or mruby_set_code
 return value from ruby script into nginx variables. These directives are only wrote like following:
 ```nginx
