@@ -1,7 +1,7 @@
 # Use Case
 - [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
 - [Reverse Proxy](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-reverse-proxy)
-- [Change to maintenance mode with Redis]()
+- [Change to maintenance mode with Redis](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-change-to-maintenance-mode-with-redis)
 
 ## Hello world
 #### /path/to/hello.rb
@@ -46,6 +46,7 @@ server {
 ```
 
 ## Change to maintenance mode with Redis
+refs: http://takeswim.hateblo.jp/entry/2013/10/03/182748
 #### nginx.conf
 ```nginx
 worker_processes  1;
