@@ -1,6 +1,7 @@
 # Use Case
 - [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
 - [Reverse Proxy](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-reverse-proxy)
+- [Change to maintenance mode with Redis]()
 
 ## Hello world
 #### /path/to/hello.rb
@@ -41,5 +42,55 @@ server {
     mruby_set $backend /path/to/proxy.rb;
   }
   proxy_pass  http://$backend;
+}
+```
+
+## Change to maintenance mode with Redis
+#### nginx.conf
+```nginx
+worker_processes  1;
+
+daemon off;
+master_process off;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    # Create redis connection object at startup,
+    # and set it into user-data object
+    mruby_init_code '
+        userdata = Userdata.new "redis_data_key"
+        userdata.redis = Redis.new "127.0.0.1", 6379
+    ';
+
+    server {
+        listen       7777;
+        location / {
+          echo "port 7777 contents";
+        }
+    }
+
+    server {
+        listen       57777;
+
+        location /mruby {
+          mruby_set_code $maint '
+              userdata = Userdata.new "redis_data_key"
+              redis = userdata.redis
+              redis.get "ngx_maint"
+          ';
+          if ($maint = "TRUE") {
+            mruby_set_code $res_maint '
+              JSON::stringify({"result"=>"ERR", "time"=>Time.now.to_i})
+          ';
+            echo $res_maint;
+          }
+          if ($maint != "TRUE") {
+             proxy_pass   http://127.0.0.1:7777;
+          }
+        }
+    }
 }
 ```
