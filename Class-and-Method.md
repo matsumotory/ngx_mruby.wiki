@@ -469,6 +469,7 @@ end
 # => X-NGX-MRUBY: support
 ```
 ## Nginx::Filter Class
+__Warning!!__ Nginx::Filter Class can be used only at mruby_output_filter{,_code} phase. You can NOT use ``Nginx.rputs and Nginx.echo`` at same phase.
 ### Method
 #### Nginx::Filter#body
 index.html
