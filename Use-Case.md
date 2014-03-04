@@ -1,5 +1,6 @@
 # Use Case
 - [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
+- [Reverse Proxy]()
 
 ## Hello world
 #### /path/to/hello.rb
@@ -9,8 +10,10 @@ Nginx.echo "Hello World"
 
 #### nginx.conf
 ```nginx
-location /hello {
+server {
+  location /hello {
     mruby_content_handler /path/to/hello.rb;
+  }
 }
 ```
 
@@ -18,4 +21,24 @@ location /hello {
 ```bash
 $ curl http://127.0.0.1/hello
 Hello World
+```
+
+## Reverse Proxy
+#### /path/to/proxy.rb
+```ruby
+backends = [
+  "127.0.0.1:8001",
+  "127.0.0.1:8002",
+  "127.0.0.1:8003",
+]
+backends[rand(backends.length)]
+```
+#### nginx.conf
+```nginx
+server {
+  location /proxy {
+    mruby_set $backend /path/to/proxy.rb;
+  }
+  proxy_pass  http://$backend;
+}
 ```
