@@ -4,6 +4,7 @@
 - [Change to maintenance mode with Redis](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-change-to-maintenance-mode-with-redis)
 - [Markdown Web Page](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Output Filter Converting Markdown to HTML](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
+
 ## Hello world
 #### /path/to/hello.rb
 ```ruby
