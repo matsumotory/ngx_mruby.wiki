@@ -3,7 +3,7 @@
 - [Reverse Proxy](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-reverse-proxy)
 - [Change to maintenance mode with Redis](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-change-to-maintenance-mode-with-redis)
 - [Markdown Web Page](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-markdown-web-page)
-
+- [Output Filter Converting Markdown to HTML]()
 ## Hello world
 #### /path/to/hello.rb
 ```ruby
@@ -146,4 +146,55 @@ Nginx.echo html
 ```
 ##### Response (images)
 Access to http://example.com/md.rb
+
+***
+
 ![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
+
+## Output Filter Convering Markdown to HTML
+``.md`` markdown file convert to html using output filter
+#### Activate mruby-discount when build mod_mruby
+```ruby
+  # use markdown on mod_mruby
+  conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
+```
+#### nginx.conf
+```nginx
+location ~ \.md$ {
+    mruby_output_filter /usr/local/nginx/html/filter.rb cache;
+}
+```
+#### /path/to/filter.rb
+```ruby
+f = Nginx::Filter.new
+
+css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
+title = "markdown"
+md = Discount.new css, title
+
+# convert markdown to html,
+# and add output filter
+f.body = md.md2html f.body
+```
+#### test.md
+```markdown
+# Section
+## aaa
+
+- hoge
+- foo
+
+## bbb
+
+__code__
+
+    a = 1
+    b = a + 1
+
+```
+#### Access markdown file  
+http://example.com/test.md image
+
+***
+![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
+***
