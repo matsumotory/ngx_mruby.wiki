@@ -2,6 +2,7 @@
 - [Hello World](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-hello-world)
 - [Reverse Proxy](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-reverse-proxy)
 - [Change to maintenance mode with Redis](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-change-to-maintenance-mode-with-redis)
+- [Markdown Web Page]()
 
 ## Hello world
 #### /path/to/hello.rb
@@ -95,3 +96,53 @@ http {
     }
 }
 ```
+## Markdown Web Page
+##### Activate mruby-discount when build ngx_mruby
+```ruby
+  # use markdown on mod_mruby
+  conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
+```
+##### httpd.conf
+```nginx
+location ~ \.rb$ {
+    mruby_add_handler on;
+}
+```
+##### md.rb
+```ruby
+r = Nginx::Request.new
+r.content_type = "text/html"
+
+# setup markdown engine
+title = "md test"
+css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
+md = Discount.new css, title
+
+# create markdown data
+body = <<DATA
+
+# Section
+## aaa
+
+- hoge
+- foo
+
+## bbb
+
+__code__
+
+    a = 1
+    b = a + 1
+
+DATA
+
+# create html
+html = md.header
+html << body.to_html
+html << md.footer
+
+# create reponse
+Nginx.echo html
+```
+##### Response (images)
+![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
