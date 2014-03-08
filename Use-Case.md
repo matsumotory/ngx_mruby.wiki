@@ -145,4 +145,5 @@ html << md.footer
 Nginx.echo html
 ```
 ##### Response (images)
+Access to http://example.com/md.rb
 ![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
