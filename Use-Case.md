@@ -5,7 +5,7 @@
 - [Markdown Web Page](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Output Filter Converting Markdown to HTML](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [File Based Access List](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-based-access-list)
-- [File Server like Dropbox Link]()
+- [File Server like Dropbox Link](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-server-like-dropbox-link)
 
 ## Hello world
 #### /path/to/hello.rb
