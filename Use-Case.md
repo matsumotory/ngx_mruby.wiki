@@ -269,16 +269,16 @@ location /dropbox {
 ##### /path/to/dropbox.rb
 ```ruby
 redis = Redis.new "127.0.0.1", 6379
-req = Nginx::Request.new
+reqst = Nginx::Request.new
 
-file = redis.hget req.uri, "file"
-expire = redis.hget req.uri, "expire"
+file = redis.hget reqst.uri, "file"
+expr = redis.hget reqst.uri, "expire"
 
-Nginx.errlogger Nginx::LOG_ERR, "dropbox: uri=#{req.uri} file=#{file} expire=#{Time.at expire.to_i}"
+Nginx.errlogger Nginx::LOG_ERR, "dropbox: uri=#{reqst.uri} file=#{file} expire=#{Time.at expr.to_i}"
 
 redis.close
 
-if expire.to_i >= Time.now.to_i
+if expr.to_i >= Time.now.to_i
   Nginx.redirect file
 else
   Nginx.return Nginx::DECLINED
