@@ -5,6 +5,7 @@
 - [Markdown Web Page](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Output Filter Converting Markdown to HTML](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [File Based Access List](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-based-access-list)
+- [File Server like Dropbox Link]()
 
 ## Hello world
 #### /path/to/hello.rb
@@ -256,4 +257,48 @@ $ curl http://192.168.12.9/
 2014/03/10 17:14:20 [error] 11376#0: *4 ACL: OK Client Unmatched in /usr/local/nginx-1.4.4/html/.access_list, client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "127.0.0.1"
 
 2014/03/10 17:15:09 [error] 11376#0: *7 ACL: FORBIDDEN Client Matched in /usr/local/nginx-1.4.4/html/.access_list, client: 192.168.12.9, server: localhost, request: "GET / HTTP/1.1", host: "192.168.12.9"
+```
+
+## File Server like Dropbox Link
+##### nginx.conf
+```nginx
+location /dropbox {
+    mruby_rewrite_handler /path/to/dropbox.rb;
+}
+```
+##### /path/to/dropbox.rb
+```ruby
+redis = Redis.new "127.0.0.1", 6379
+req = Nginx::Request.new
+
+file = redis.hget req.uri, "file"
+expire = redis.hget req.uri, "expire"
+
+Nginx.errlogger Nginx::LOG_ERR, "dropbox: uri=#{req.uri} file=#{file} expire=#{Time.at expire.to_i}"
+
+redis.close
+
+if expire.to_i >= Time.now.to_i
+  Nginx.redirect file
+else
+  Nginx.return Nginx::DECLINED
+end
+```
+##### Input data by redis-cli
+```redis
+HSET /dropbox/aaabbbcccddd file /files/hoge.html
+HSET /dropbox/aaabbbcccddd expire 1400000000
+```
+##### /files/hoge.html
+```html
+hoge
+```
+##### access to http://127.0.0.1/dropbox/aaabbbcccddd
+```curl
+$ curl http://127.0.0.1/dropbox/aaabbbcccddd
+hoge
+```
+##### error.log
+```
+2014/03/11 00:02:30 [error] 12245#0: *109 dropbox: uri=/dropbox/aaabbbcccddd file=/files/hoge.html expire=Wed May 14 01:53:20 2014, client: 127.0.0.1, server: localhost, request: "GET /dropbox/aaabbbcccddd HTTP/1.1", host: "127.0.0.1"
 ```
