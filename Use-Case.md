@@ -210,7 +210,7 @@ location / {
 }
 ```
 ##### /path/to/access_check.rb
-```
+```ruby
 r = Nginx::Request.new
 
 filename = File.join r.var.document_root, ".access_list"
