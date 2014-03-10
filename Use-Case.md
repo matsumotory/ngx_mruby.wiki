@@ -4,6 +4,7 @@
 - [Change to maintenance mode with Redis](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-change-to-maintenance-mode-with-redis)
 - [Markdown Web Page](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Output Filter Converting Markdown to HTML](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
+- [File Based Access List]()
 
 ## Hello world
 #### /path/to/hello.rb
@@ -200,3 +201,53 @@ http://example.com/test.md image
 ***
 ![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
 ***
+
+## File Based Access List
+##### nginx.conf
+```nginx
+location / {
+    mruby_access_handler /path/to/access_check.rb;
+}
+```
+##### /path/to/access_check.rb
+```
+r = Nginx::Request.new
+
+filename = File.join r.var.document_root, ".access_list"
+if File.exists? filename
+  deny_list = Array.new
+  File.open(filename) do |file|
+    while line = file.gets
+      deny_list << line.chomp
+    end
+  end
+  if deny_list.include? r.var.remote_addr
+    Nginx.errlogger Nginx::LOG_ERR, "ACL: FORBIDDEN Client Matched in #{filename}"
+    Nginx.return Nginx::HTTP_FORBIDDEN
+  else
+    Nginx.errlogger Nginx::LOG_ERR, "ACL: OK Client Unmatched in #{filename}"
+    Nginx.return Nginx::HTTP_OK
+  end
+else
+  Nginx.return Nginx::HTTP_OK
+end
+```
+##### /path/to/.access_list
+```
+192.168.12.9
+192.168.12.10
+```
+##### Access to nginx(run with 192.168.12.9)
+```bash
+$ curl http://127.0.0.1/
+hello world
+
+$ curl http://192.168.12.9/
+<html>
+<head><title>403 Forbidden</title></head>
+<body bgcolor="white">
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.4.4</center>
+</body>
+</html>
+```
