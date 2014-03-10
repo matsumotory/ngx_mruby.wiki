@@ -237,7 +237,7 @@ end
 192.168.12.9
 192.168.12.10
 ```
-##### Access to nginx(run with 192.168.12.9)
+##### Access to nginx(run with 192.168.12.9 listening *.*.*.*:80)
 ```bash
 $ curl http://127.0.0.1/
 hello world
