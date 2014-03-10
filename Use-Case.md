@@ -251,3 +251,8 @@ $ curl http://192.168.12.9/
 </body>
 </html>
 ```
+##### error.log
+```2014/03/10 17:15:07 [error] 11376#0: *6 ACL: FORBIDDEN Client Matched in /usr/local/nginx-1.4.4/html/.access_list, client: 192.168.12.9, server: localhost, request: "GET / HTTP/1.1", host: "192.168.12.9:8001"
+
+2014/03/10 17:15:09 [error] 11376#0: *7 ACL: FORBIDDEN Client Matched in /usr/local/nginx-1.4.4/html/.access_list, client: 192.168.12.9, server: localhost, request: "GET / HTTP/1.1", host: "192.168.12.9:8001"
+```
