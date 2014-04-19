@@ -33,7 +33,7 @@ $ git submodule update
 - __We recommend the contribute to mruby by implementing mrbgems.__
 
 ### 2. Build 
-Using build.sh
+##### Using build.sh
 ```bash
 # Default install
 #  download nginx into ./build/
@@ -46,14 +46,14 @@ sh build.sh
 
 NGINX_CONFIG_OPT_ENV='--prefix=/usr/local/nginx-1.4.4' NGINX_SRC_ENV='/usr/local/src/nginx-1.4.4' sh build.sh
 ```
-or Download [Nginx](http://nginx.org/en/download.html), unpack, use configure for ngx_mruby, mruby build, ngx_mruby build.
+##### or Download [Nginx](http://nginx.org/en/download.html), unpack, use configure for ngx_mruby, mruby build, ngx_mruby build.
 ```bash
 $ cd ${NGX_MRUBY_SRC}
 $ ./configure --with-ngx-src-root=${NGINX_SRC} --with-ngx-config-opt="--prefix=/usr/local/nginx"
 $ make build_mruby
 $ make
 ```
-or configure with ```--add-module=${NGX_MRUBY_SRC}``` for nginx and make it
+##### or configure with ```--add-module=${NGX_MRUBY_SRC}``` for nginx and make it
 ```bash
 $ cd ${NGX_MRUBY_SRC}
 $ ./configure --with-ngx-src-root=${NGINX_SRC}
