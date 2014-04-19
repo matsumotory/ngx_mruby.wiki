@@ -58,6 +58,7 @@ or configure with ```--add-module=${NGX_MRUBY_SRC}``` for nginx and make it
 $ cd ${NGX_MRUBY_SRC}
 $ ./configure --with-ngx-src-root=${NGINX_SRC}
 $ make build_mruby
+$ make generate_gems_config
 $ cd ${NGINX_SRC}
 $ ./configure --prefix=/usr/local/nginx --add-module=${NGX_MRUBY_SRC} --add-module=${NGX_MRUBY_SRC}/dependence/ngx_devel_kit --add-module=${SOME_OTHER_MODULE}
 $ make
