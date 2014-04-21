@@ -3,7 +3,7 @@ ngx_mruby test is very earlier and experimental version.
 
 Welcome pull-request!
 ## Add test
-##### Add location config to ``test/conf/mod_mruby_test.conf``
+##### Add location config to ``test/conf/nginx.conf``
 ```nginx
 # Nginx.hello test
 location /mruby {
