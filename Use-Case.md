@@ -6,6 +6,7 @@
 - [Output Filter Converting Markdown to HTML](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [File Based Access List](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-based-access-list)
 - [File Server like Dropbox Link](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-server-like-dropbox-link)
+- [Dynamic Image Providor (in Japanese)](http://techhey.hatenablog.com/entry/2014/04/19/162323)
 
 ## Hello world
 #### /path/to/hello.rb
