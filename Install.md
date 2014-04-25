@@ -1,6 +1,7 @@
 ## Quick install using Docker
 
-- [Build ngx_mruby on CentOS using Docker (in Japanese)](http://qiita.com/hnakamur/items/6cd9b230676b5f4e980a)
+- [Install ngx_mruby using Docker on CentOS (in Japanese)](http://qiita.com/hnakamur/items/6cd9b230676b5f4e980a)
+- [Install ngx_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
 
 ## Install
 ### 1. Download
