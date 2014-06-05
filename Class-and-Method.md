@@ -20,6 +20,7 @@
 - [Userdata Class](https://github.com/matsumoto-r/mruby-userdata)
 - [ngx_mruby Extended Class](https://github.com/matsumoto-r/mruby-ngx-mruby-ext)
 - [OnigRegexp Class and Regexp Engine](https://github.com/mattn/mruby-onig-regexp)
+- [Uname Class](https://github.com/matsumoto-r/mruby-uname)
 
 ### Extra(commented out in build_config.rb)
 - [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
