@@ -240,7 +240,7 @@ Nginx.echo r.args #=> a=1
 #### Nginx::Request#args=
 set string to args
 #### Nginx::Request#var.method_missing
-get nginx variables, alias [Nginx::Var#method_missing](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxvarmethod_missing)
+get nginx user difined variables or [core variables](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#refs-nginx-core-variables), alias [Nginx::Var#method_missing](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxvarmethod_missing)
 ```ruby
 r = Nginx::Request
 Apache.echo "$http_host core variable is #{r.var.http_host}"
