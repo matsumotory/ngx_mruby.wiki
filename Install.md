@@ -7,7 +7,7 @@ docker run -d --name name1 matsumotory/mod-mruby
 docker run -d --name name2 matsumotory/mod-mruby
 docker run -d --name name3 matsumotory/mod-mruby
 docker run -d -p 80:80 --link name1:proxy1 --link name2:proxy2 --link name3:proxy3 matsumotory/ngx-mruby
-curl http://127.0.0.1:10080/mruby-proxy
+curl http://127.0.0.1/mruby-proxy
 ```
 ### Use docker build
 ```bash
