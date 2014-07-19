@@ -7,6 +7,8 @@
 - [File Based Access List](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-based-access-list)
 - [File Server like Dropbox Link](https://github.com/matsumoto-r/ngx_mruby/wiki/Use-Case#wiki-file-server-like-dropbox-link)
 - [Dynamic Image Providor (in Japanese)](http://techhey.hatenablog.com/entry/2014/04/19/162323)
+- [Dynamic reverse proxy using access information (in Japanese)](http://blog.cloudpack.jp/2014/07/08/ngx-mruby-nginx-script/)
+- [Research ngx_mruby and use output filter (in Russian)](http://habrahabr.ru/post/225313/)
 
 ## Hello world
 #### /path/to/hello.rb
