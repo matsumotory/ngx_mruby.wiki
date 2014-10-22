@@ -22,7 +22,7 @@ location /hello {
     ';
 }
 ```
-### Exceptional
+### Others
 #### mruby_set or mruby_set_code
 return value from ruby script into nginx variables. These directives are only wrote like following:
 ```nginx
@@ -54,6 +54,19 @@ run a request file on mruby VM. This directive is only wrote like following:
 ```nginx
 location ~ \.rb$ {
     mruby_add_handler on;
+}
+```
+#### mruby_init, mruby_init_code, mruby_init_worker
+write those directives on __http{}__ config
+```ngxin
+http {
+  mruby_init /path/to/init.rb;
+  mruby_init_worker /path/to/init_worker.rb;
+  server {
+    location / {
+      .....
+    }
+  }
 }
 ```
 ## Directives
