@@ -58,14 +58,15 @@ location ~ \.rb$ {
 ```
 #### mruby_init, mruby_init_code, mruby_init_worker
 write those directives on __http{}__ config
-```ngxin
+```nginx
 http {
   mruby_init /path/to/init.rb;
   mruby_init_worker /path/to/init_worker.rb;
   server {
     location / {
-      .....
+      mruby_content_handler /path/to/handler.rb;
     }
+    ....
   }
 }
 ```
