@@ -66,7 +66,6 @@ http {
     location / {
       mruby_content_handler /path/to/handler.rb;
     }
-    ....
   }
 }
 ```
