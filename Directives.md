@@ -75,6 +75,7 @@ Derective                    |Hook Phase               |Description
 mruby_init |init main configuration phase|__[http conf]__ write file path in ngxin.conf 
 mruby_init_code|init main configuration phase|__[http conf]__ write inline Ruby code in nginx.conf
 mruby_init_worker |init worker process phase|__[http conf]__ write file path in ngxin.conf 
+mruby_init_worker_cpde |init worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
 mruby_add_handler|create location configuration phase|__[location conf]__  
 mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
 mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
