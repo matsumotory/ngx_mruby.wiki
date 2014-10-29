@@ -56,12 +56,13 @@ location ~ \.rb$ {
     mruby_add_handler on;
 }
 ```
-#### mruby_init, mruby_init_code, mruby_init_worker
+#### mruby_init, mruby_init_code, mruby_init_worker, mruby_exit_worker
 write those directives on __http{}__ config
 ```nginx
 http {
   mruby_init /path/to/init.rb;
   mruby_init_worker /path/to/init_worker.rb;
+  mruby_exit_worker /path/to/exit_worker.rb;
   server {
     location / {
       mruby_content_handler /path/to/handler.rb;
@@ -76,6 +77,8 @@ mruby_init |init main configuration phase|__[http conf]__ write file path in ngx
 mruby_init_code|init main configuration phase|__[http conf]__ write inline Ruby code in nginx.conf
 mruby_init_worker |init worker process phase|__[http conf]__ write file path in ngxin.conf 
 mruby_init_worker_cpde |init worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
+mruby_exit_worker |exit worker process phase|__[http conf]__ write file path in ngxin.conf 
+mruby_exit_worker_cpde |exit worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
 mruby_add_handler|create location configuration phase|__[location conf]__  
 mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
 mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
