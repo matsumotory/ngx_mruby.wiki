@@ -24,7 +24,7 @@ curl http://127.0.0.1/mruby-hello
 - [Install ngx_mruby and mod_mruby using docker (in Japanese)](http://blog.matsumoto-r.jp/?p=4326)
 - [Install ngx_mruby using Docker on CentOS (in Japanese)](http://qiita.com/hnakamur/items/6cd9b230676b5f4e980a)
 - [Install ngx_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
-- [Install ngx_mruby with mruby-memcached on CentOS](https://github.com/tacahilo/docker-build-nginx-with-mruby)
+- [Install ngx_mruby with mruby-memcached on CentOS using Docker](https://github.com/tacahilo/docker-build-nginx-with-mruby)
 
 ## Install
 ### 1. Download
