@@ -403,6 +403,7 @@ sent_http_keep_alive|sent_http_transfer_encoding|sent_http_cache_control|limit_r
 connection|connection_requests|nginx_version|hostname
 pid|msec|time_iso8601|time_local
 tcpinfo_rtt|tcpinfo_rttvar|tcpinfo_snd_cwnd|tcpinfo_rcv_space
+connections_active|connections_reading|connections_writing|connections_waiting
 
 #### Nginx::Var#set
 set nginx variables
