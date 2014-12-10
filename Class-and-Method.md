@@ -30,6 +30,13 @@
 
 ## Kernel Class
 ### Method
+#### load_server_class
+```ruby
+Server = load_server_class
+
+Server.echo "hello world"
+```
+
 #### server_name
 get server software name
 ```ruby
