@@ -30,9 +30,9 @@
 
 ## Kernel Class
 ### Method
-#### load_server_class
+#### get_server_class
 ```ruby
-Server = load_server_class
+Server = get_server_class
 
 Server.echo "hello world"
 ```
