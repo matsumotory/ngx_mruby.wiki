@@ -58,11 +58,7 @@ r.get backends[rand(backends.length)]
 # }
 #
 
-if server_name == "NGINX"
-  Server = Nginx
-elsif server_name == "Apache"
-  Server = Apache
-end
+Server = get_server_class
 
 Server::rputs "Hello #{Server::module_name}/#{Server::module_version} world!"
 # mod_mruby => "Hello mod_mruby/0.9.3 world!"
