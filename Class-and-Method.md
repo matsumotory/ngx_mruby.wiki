@@ -345,6 +345,24 @@ location /request_body {
 $ curl -d "name1=value1" http://127.0.0.1:58080/request_body
 name1=value1
 ```
+##### more example
+You may configure `client_body_buffer_size` in nginx.conf not to create temporary post file.
+```bash
+$ file ngx_modules.o
+ngx_modules.o: ELF 64-bit LSB  relocatable, x86-64, version 1 (SYSV), not stripped
+
+$ curl --data-binary "@ngx_modules.o" http://127.0.0.1:58080/request_body > ngx_modules_from_response.o
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (7) Failed to connect to 127.0.0.1 port 58080: Connection refused
+
+$ curl --data-binary "@ngx_modules.o" http://127.0.0.1:58080/request_body > ngx_modules_from_response.o
+
+$ md5sum ngx_modules*
+f1abd03eaab90a06be0ed8ac13708e63  ngx_modules_from_response.o
+f1abd03eaab90a06be0ed8ac13708e63  ngx_modules.o
+```
+
 ## Nginx::Server Class
 ### Method
 #### Nginx::Server#document_root
