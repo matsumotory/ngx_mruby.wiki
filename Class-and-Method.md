@@ -330,6 +330,21 @@ r = Nginx::Request.new
 # curl -v http://192.168.12.9:8001/hello?a=1 -u matsumoto_r
 Nginx.echo r.user #=> matsumoto_r
 ```
+#### Nginx::Request#body
+##### nginx.conf
+```ruby
+location /request_body {
+    mruby_rewrite_handler_code '
+      r = Nginx::Request.new
+      Nginx.rputs r.body
+   ';
+}
+```
+##### curl
+```
+$ curl -d "name1=value1" http://127.0.0.1:58080/request_body
+name1=value1
+```
 ## Nginx::Server Class
 ### Method
 #### Nginx::Server#document_root
