@@ -1,30 +1,35 @@
 ## Quick install using Docker
 ### Use docker images example
-```bash
-docker pull matsumotory/mod-mruby
-docker pull matsumotory/ngx-mruby
-docker run -d --name name1 matsumotory/mod-mruby
-docker run -d --name name2 matsumotory/mod-mruby
-docker run -d --name name3 matsumotory/mod-mruby
-docker run -d -p 80:80 --link name1:proxy1 --link name2:proxy2 --link name3:proxy3 matsumotory/ngx-mruby
-curl http://127.0.0.1/mruby-proxy
+#### create Dockerfile
 ```
-### Use docker build
-```bash
-git clone git@github.com:matsumoto-r/ngx_mruby.git
-cd ngx_mruby
-# Edit nginx config and Ruby script
-vi docker/conf/nginx.conf
-vi docker/hook/$(your_script).rb
-docker build -t local/ngx-mruby .
-docker run -d -p 80:80 local/ngx-mruby
-curl http://127.0.0.1/mruby-hello
+FROM matsumotory/ngx-mruby:latest
+MAINTAINER matsumotory
 ```
-### Others
-- [Install ngx_mruby and mod_mruby using docker (in Japanese)](http://blog.matsumoto-r.jp/?p=4326)
-- [Install ngx_mruby using Docker on CentOS (in Japanese)](http://qiita.com/hnakamur/items/6cd9b230676b5f4e980a)
-- [Install ngx_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
-- [Install ngx_mruby with mruby-memcached on CentOS using Docker](https://github.com/tacahilo/docker-build-nginx-with-mruby)
+#### create docker directory
+which was included hook files and nginx.conf in same directory as Dockerfile. like [this](https://github.com/matsumoto-r/ngx_mruby/tree/master/docker)
+```
+$ ls -lR Dockerfile 
+-rw-rw-r-- 1 matsumotory matsumotory 1652 Feb 13 23:03 Dockerfile
+$ ls -lR docker/
+docker/:
+total 8
+drwxrwxr-x 2 matsumotory matsumotory 4096 Jan 25 17:46 conf
+drwxrwxr-x 2 matsumotory matsumotory 4096 Jan 25 17:46 hook
+
+docker/conf:
+total 4
+-rw-rw-r-- 1 matsumotory matsumotory 1428 Jan 25 17:46 nginx.conf
+
+docker/hook:
+total 8
+-rw-rw-r-- 1 matsumotory matsumotory 593 Jan 25 17:46 proxy.rb
+-rw-rw-r-- 1 matsumotory matsumotory  40 Jan 25 17:46 test.rb
+```
+
+#### Run
+```
+docker run -d -p 80:80 matsumotory/ngx-mruby
+```
 
 ## Install
 ### 1. Download
