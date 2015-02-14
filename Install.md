@@ -28,7 +28,8 @@ total 8
 
 #### 3. Run
 ```
-docker run -d -p 80:80 matsumotory/ngx-mruby
+docker build local/ngx-mruby .
+docker run -d -p 80:80 local/ngx-mruby
 ```
 
 ## Install
