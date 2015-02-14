@@ -1,11 +1,11 @@
 ## Quick install using Docker
 ### Use docker images example
-#### create Dockerfile
+#### 1. Create Dockerfile
 ```
 FROM matsumotory/ngx-mruby:latest
 MAINTAINER matsumotory
 ```
-#### create docker directory
+#### 2. Create docker directory
 which was included hook files and nginx.conf in same directory as Dockerfile. like [this](https://github.com/matsumoto-r/ngx_mruby/tree/master/docker)
 ```
 $ ls -lR Dockerfile 
@@ -26,7 +26,7 @@ total 8
 -rw-rw-r-- 1 matsumotory matsumotory  40 Jan 25 17:46 test.rb
 ```
 
-#### Run
+#### 3. Run
 ```
 docker run -d -p 80:80 matsumotory/ngx-mruby
 ```
