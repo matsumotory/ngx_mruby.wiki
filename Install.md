@@ -28,8 +28,10 @@ total 8
 
 #### 3. Run
 ```
-docker build local/ngx-mruby .
-docker run -d -p 80:80 local/ngx-mruby
+$ docker build  -t local/docker-ngx_mruby .
+$ docker run -p 80:80 local/docker-ngx_mruby
+$ curl http://127.0.0.1/mruby-hello
+server ip: 172.17.0.192: hello ngx_mruby world.
 ```
 
 ## Install
