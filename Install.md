@@ -1,5 +1,6 @@
 ## Quick install using Docker
 ### Use docker images example
+Please see [example repository](https://github.com/matsumoto-r/docker-ngx_mruby).
 #### 1. Create Dockerfile
 ```
 FROM matsumotory/ngx-mruby:latest
