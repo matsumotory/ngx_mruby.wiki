@@ -484,6 +484,14 @@ end
 # => User-Agent: curl/7.29.0
 # => Accept: */*
 ```
+#### Nginx::Headers_in#delete
+```ruby
+hin = Nginx::Headers_in.new
+
+hin["X-Remove-Header"] = "to be deleted!"
+hin.delete("X-Remove-Header")
+Nginx.rputs hin["X-Remove-Header"] #=> nil
+```
 ## Nginx::Headers_out Class
 ### Method
 #### Nginx::Headers_out#[]
@@ -510,6 +518,14 @@ hout.all.keys.each do |k|
 end
 # => $ curl -v http://192.168.12.9:8001/hello?a=1
 # => X-NGX-MRUBY: support
+```
+#### Nginx::Headers_in#delete
+```ruby
+hout = Nginx::Headers_in.new
+
+hout["X-Remove-Header"] = "to be deleted!"
+hout.delete("X-Remove-Header")
+Nginx.rputs hout["X-Remove-Header"] #=> nil
 ```
 ## Nginx::Filter Class
 __Warning!!__ Nginx::Filter Class can be used only at mruby_output_filter{,_code} phase. You can NOT use ``Nginx.rputs and Nginx.echo`` at same phase.
