@@ -250,7 +250,7 @@ set string to args
 get nginx user difined variables or [core variables](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#refs-nginx-core-variables), alias [Nginx::Var#method_missing](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxvarmethod_missing)
 ```ruby
 r = Nginx::Request
-Apache.echo "$http_host core variable is #{r.var.http_host}"
+Nginx.echo "$http_host core variable is #{r.var.http_host}"
 ```
 #### Nginx::Request#var.set
 set nginx variables
@@ -422,7 +422,7 @@ Nginx.echo c.remote_ip # => 8001
 get nginx variables
 ```ruby
 v = Nginx::Var
-Apache.echo "$http_host core variable is #{v.http_host}"
+Nginx.echo "$http_host core variable is #{v.http_host}"
 ```
 
 ##### refs: nginx core variables
