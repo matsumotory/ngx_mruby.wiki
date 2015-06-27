@@ -39,7 +39,7 @@ backends = [
   "127.0.0.1:8002",
   "127.0.0.1:8003",
 ]
-# write algorism for selecting backend
+# write algorithm for selecting backend
 backends[rand(backends.length)]
 ```
 #### nginx.conf
