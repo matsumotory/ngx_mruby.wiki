@@ -575,6 +575,7 @@ http {
             u.server = "127.0.0.1:58081"
             Nginx.errlogger Nginx::LOG_NOTICE, "front: keepalive_cache: #{u.keepalive_cache}"
             Nginx.errlogger Nginx::LOG_NOTICE, "front: u.hostname: #{u.server}"
+            Nginx.return Nginx::DECLINED
           ';
 
           # proxy to mruby_upstream which was update via mruby
