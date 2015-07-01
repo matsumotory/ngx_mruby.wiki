@@ -9,6 +9,7 @@
 - [Nginx::Headers_in Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxheaders_in-class)
 - [Nginx::Headers_out Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxheaders_out-class)
 - [Nginx::Filter Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxfilter-class)
+- [Nginx::Upstream Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxupstream-class)
 - [Process Class](https://github.com/iij/mruby-process)
 - [IO Class](https://github.com/iij/mruby-io)
 - [Array Class for pack](https://github.com/iij/mruby-pack)
@@ -555,3 +556,34 @@ HELLO WORLD
 See ``Nginx::Filter#body``
 #### Nginx::Filter#output
 alias ``Nginx::Filter#body=``
+
+## Nginx::Upstream Class
+### Method
+#### Nginx::Upstream#{new,keepalive_cache,keepalive_cach=,server,server=}
+```nginx
+http {
+    upstream mruby_upstream {
+      server 127.0.0.1:80;
+      mruby_upstream_keepalive 16;
+    }
+    server {
+        location /upstream-keepalive {
+          mruby_rewrite_handler_code '
+            u = Nginx::Upstream.new "mruby_upstream"
+            u.server = "127.0.0.1:58081"
+            Nginx.errlogger Nginx::LOG_NOTICE, "front: keepalive_cache: #{u.keepalive_cache}"
+            Nginx.errlogger Nginx::LOG_NOTICE, "front: u.hostname: #{u.server}"
+          ';
+          proxy_pass http://mruby_upstream/keepalive;
+          proxy_http_version 1.1;
+          proxy_set_header Connection "";
+          proxy_send_timeout 2s;
+          proxy_read_timeout 2s;
+          proxy_connect_timeout 2s;
+        }
+        location /nginx-version {
+          mruby_content_handler_code 'Nginx.rputs Nginx.nginx_version';
+        }
+    }
+}
+```
