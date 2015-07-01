@@ -559,30 +559,33 @@ alias ``Nginx::Filter#body=``
 
 ## Nginx::Upstream Class
 ### Method
-#### Nginx::Upstream#{new,keepalive_cache,keepalive_cach=,server,server=}
+###### Nginx::Upstream#{new,keepalive_cache,keepalive_cach=,server,server=}
 ```nginx
 http {
+    # defined upstream config for mruby
     upstream mruby_upstream {
       server 127.0.0.1:80;
       mruby_upstream_keepalive 16;
     }
     server {
         location /upstream-keepalive {
+          # update server config of mruby_upstream config
           mruby_rewrite_handler_code '
             u = Nginx::Upstream.new "mruby_upstream"
             u.server = "127.0.0.1:58081"
             Nginx.errlogger Nginx::LOG_NOTICE, "front: keepalive_cache: #{u.keepalive_cache}"
             Nginx.errlogger Nginx::LOG_NOTICE, "front: u.hostname: #{u.server}"
           ';
+
+          # proxy to mruby_upstream which was update via mruby
           proxy_pass http://mruby_upstream/keepalive;
+
+          # connect to backend with keepalive
           proxy_http_version 1.1;
           proxy_set_header Connection "";
           proxy_send_timeout 2s;
           proxy_read_timeout 2s;
           proxy_connect_timeout 2s;
-        }
-        location /nginx-version {
-          mruby_content_handler_code 'Nginx.rputs Nginx.nginx_version';
         }
     }
 }
