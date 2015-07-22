@@ -202,6 +202,13 @@ Nginx.echo r.request_line #=> GET /hello?a=1 HTTP/1.1
 ```
 #### Nginx::Request#request_line=
 set string to reqeust_line
+#### Nginx::Request#sub_request?
+```ruby
+r = Nginx::Request.new
+
+# location / { mruby_content_hadnler /path/to/hook.rb; }
+Nginx.echo r.sub_request?.to_s #=> "false"
+```
 #### Nginx::Request#uri
 ```ruby
 r = Nginx::Request.new
@@ -323,7 +330,7 @@ Nginx.echo r.hostname #=> "192.168.12.9"
 ```ruby
 r = Nginx::Request.new
 # curl -v http://192.168.12.9:8001/hello?a=1
-Nginx.echo r.hostname #=> "192.168.12.9:8001"
+Nginx.echo r.authority #=> "192.168.12.9:8001"
 ```
 #### Nginx::Request#filename
 ```ruby
