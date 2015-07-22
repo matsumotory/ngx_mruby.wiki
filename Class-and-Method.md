@@ -317,7 +317,13 @@ end
 ```ruby
 r = Nginx::Request.new
 # curl -v http://192.168.12.9:8001/hello?a=1
-Nginx.echo r.hostname #=> localhost.localdomain
+Nginx.echo r.hostname #=> "192.168.12.9"
+```
+#### Nginx::Request#authority
+```ruby
+r = Nginx::Request.new
+# curl -v http://192.168.12.9:8001/hello?a=1
+Nginx.echo r.hostname #=> "192.168.12.9:8001"
 ```
 #### Nginx::Request#filename
 ```ruby
