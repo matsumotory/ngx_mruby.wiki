@@ -275,6 +275,9 @@ r.var.set "backend", "http://192.168.0.9/"
 ```ruby
 r = Nginx::Request.new
 Nginx.rputs r.headers_in["User-Agent"] #=> curl/7.29.0
+r.headers_in["hoge"] = "foo"
+r.headers_in["hoge"] = [r.headers_in["hoge"], "fuga"]
+Nginx.rputs r.headers_in["hoge"]          # => ["foo", "fuga"]
 ```
 #### Nginx::Request#headers_in[]=
 ```ruby
@@ -283,6 +286,9 @@ r = Nginx::Request.new
 Nginx.rputs r.headers_in["User-Agent"] #=> curl/7.29.0
 r.headers_in["User-Agent"] = "test-agent"
 Nginx.rputs r.headers_in["User-Agent"] #=> test-agent
+r.headers_in["hoge"] = "foo"
+r.headers_in["hoge"] = [r.headers_in["hoge"], "fuga"]
+Nginx.rputs r.headers_in["hoge"]          # => ["foo", "fuga"]
 ```
 #### Nginx::Request#headers_in.all
 ```ruby
@@ -302,6 +308,8 @@ r = Nginx::Request.new
 
 r.headers_out["X-NGX-MRUBY"] = "support"
 Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> support
+r.headers_out["X-NGX-MRUBY"] = ["support", "multi"]
+Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> ["support", "multi"]
 ```
 #### Nginx::Request#headers_out[]=
 ```ruby
@@ -309,6 +317,8 @@ r = Nginx::Request.new
 
 r.headers_out["X-NGX-MRUBY"] = "support"
 Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> support
+r.headers_out["X-NGX-MRUBY"] = ["support", "multi"]
+Nginx.rputs r.headers_out["X-NGX-MRUBY"] #=> ["support", "multi"]
 ```
 #### Nginx::Request#headers_out.all
 ```ruby
