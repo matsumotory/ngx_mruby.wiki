@@ -177,6 +177,12 @@ Nginx::HTTP_INSUFFICIENT_STORAGE|507
 
 ## Nginx::Request Class
 ### Method
+#### Nginx::Request#schame
+```ruby
+# curl https://127.0.0.1/
+r = Nginx::Request.new
+r.scheme #=> https
+```
 #### Nginx::Request#content_type=
 ```ruby
 r = Nginx::Request.new
