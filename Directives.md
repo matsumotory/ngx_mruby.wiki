@@ -1,4 +1,4 @@
-## Writing Hooks by a Directive
+## ngx_mruby HTTP module Writing Hooks by a Directive
 ### General
 Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives).
 #### Set file path
@@ -70,7 +70,7 @@ http {
   }
 }
 ```
-## Directives
+## ngx_mruby HTTP module Directives
 Derective                    |Hook Phase               |Description
 -----------------------------|----------------------------|---------------------
 mruby_init |init main configuration phase|__[http conf]__ write file path in ngxin.conf 
@@ -96,3 +96,63 @@ mruby_set|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write file
 mruby_set_code|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
 mruby_output_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
 mruby_output_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
+
+
+
+## ngx_mruby STREAM module Writing Hooks by a Directive
+### General
+Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives).
+#### Set file path
+```nginx
+server {
+    mruby_stream /path/to/stream.rb;
+}
+```
+#### Set inline code and code cached
+```nginx
+stream {
+  upstream dynamic_server0 {
+    server 127.0.0.1:58080;
+  }
+
+  server {
+      listen 12346;
+      mruby_stream_code '
+        c = Nginx::Stream::Connection.new "dynamic_server0"
+        c.upstream_server = "192.168.0.3:54321"
+        Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "dynamic_server0 was changed to 192.168.0.3:54321"
+      ';
+      proxy_pass dynamic_server0;
+  }
+}
+```
+### Others
+#### mruby_stream_init, mruby_stream_init_code, mruby_stream_init_worker, mruby_stream_exit_worker
+write those directives on __http{}__ config
+```nginx
+stream {
+  upstream dynamic_server0 {
+    server 127.0.0.1:58080;
+  }
+
+  mruby_stream_init_code '
+    Userdata.new.new_upstream = "127.0.0.1:58081"
+  ';
+
+  mruby_stream_init_worker_code '
+    p "ngx_mruby: STREAM: mruby_stream_init_worker_code"
+  ';
+
+  mruby_stream_exit_worker_code '
+    p "ngx_mruby: STREAM: mruby_stream_exit_worker_code"
+  ';
+
+  server {
+      listen 12346;
+      mruby_stream_code '
+        c = Nginx::Stream::Connection.new "dynamic_server0"
+        c.upstream_server = Userdata.new.new_upstream
+      ';
+      proxy_pass dynamic_server0;
+  }
+```
