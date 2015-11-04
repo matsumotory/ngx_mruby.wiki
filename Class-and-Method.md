@@ -1,5 +1,5 @@
 # Class for ngx_mruby 
-### Default
+### ngx_mruby HTTP module
 - [Kernel Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-kernel-class)
 - [Nginx Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginx-class)
 - [Nginx::Request Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxrequest-class)
@@ -23,6 +23,8 @@
 - [OnigRegexp Class and Regexp Engine](https://github.com/mattn/mruby-onig-regexp)
 - [Uname Class](https://github.com/matsumoto-r/mruby-uname)
 - [File::Stat Class](https://github.com/ksss/mruby-file-stat)
+
+### ngx_mruby STREAM module(TCP Load Balancing)
 
 ### Extra(commented out in build_config.rb)
 - [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
@@ -618,5 +620,145 @@ http {
           proxy_connect_timeout 2s;
         }
     }
+}
+```
+
+## Nginx::Stream class
+```
+stream {
+  upstream dynamic_server0 {
+    server 127.0.0.1:58080;
+  }
+
+  server {
+      listen 12346;
+      mruby_stream_code '
+        c = Nginx::Stream::Connection.new "dynamic_server0"
+        c.upstream_server = "192.168.0.3:54321"
+        Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "dynamic_server0 was changed to 192.168.0.3:54321"
+      ';
+      proxy_pass dynamic_server0;
+  }
+}
+```
+### Nginx::Stream constants
+#### stream_status code
+```ruby
+  Nginx::Stream::OK                                                                                                      
+  Nginx::Stream::ERROR                                                                                                   
+  Nginx::Stream::AGAIN                                                                                                   
+  Nginx::Stream::BUSY                                                                                                    
+  Nginx::Stream::DONE                                                                                                    
+  Nginx::Stream::DECLINED                                                                                                
+  Nginx::Stream::ABORT
+```
+
+#### log priority
+```ruby                                                                                   
+  Nginx::Stream::LOG_ALERT                                                                                               
+  Nginx::Stream::LOG_CRIT                                                                                                
+  Nginx::Stream::LOG_ERR                                                                                                 
+  Nginx::Stream::LOG_WARN                                                                                                
+  Nginx::Stream::LOG_NOTICE                                                                                              
+  Nginx::Stream::LOG_INFO                                                                                                
+  Nginx::Stream::LOG_DEBUG                                                                                               
+```
+
+### Nginx::Stream.log
+```ruby
+Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "logging something"
+```
+
+### Nginx::Stream.errlogger
+alias to `Nginx::Stream.log`
+
+### Nginx::Stream.module_name
+```ruby
+Nginx::Stream.module_name #=> "ngx_mruby-stream-module"
+```
+
+## Nginx::Stream::Connection class
+```
+stream {
+  upstream dynamic_server0 {
+    server 127.0.0.1:58080;
+  }
+
+  mruby_stream_init_code '
+    Userdata.new.new_upstream = "127.0.0.1:58081"
+  ';
+
+  mruby_stream_init_worker_code '
+    p "ngx_mruby: STREAM: mruby_stream_init_worker_code"
+  ';
+
+  mruby_stream_exit_worker_code '
+    p "ngx_mruby: STREAM: mruby_stream_exit_worker_code"
+  ';
+
+  server {
+      listen 12346;
+      mruby_stream_code '
+        c = Nginx::Stream::Connection.new "dynamic_server0"
+        c.upstream_server = Userdata.new.new_upstream
+      ';
+      proxy_pass dynamic_server0;
+  }
+}
+```
+
+### Nginx::Stream::Connection#new
+see example
+
+### Nginx::Stream::Connection#upstream_server
+see example
+
+### Nginx::Stream::Connection#upstream_server=
+see example
+
+
+- example
+
+```nginx
+stream {
+  upstream dynamic_server0 {
+    server 127.0.0.1:58080;
+  }
+
+  server {
+      listen 12346;
+      mruby_stream_code '
+        c = Nginx::Stream::Connection.new "dynamic_server0"
+        c.upstream_server #=> "127.0.0.1:58080"
+        c.upstream_server = "192.168.0.3:54321"
+        Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "dynamic_server0 was changed to 192.168.0.3:54321"
+      ';
+      proxy_pass dynamic_server0;
+  }
+}
+```
+
+### Nginx::Stream::Connection.stream_status
+see example
+### Nginx::Stream::Connection.stream_status=
+see example
+### Nginx::Stream::Connection.remote_ip
+see example
+
+
+- example
+```nginx
+stream {
+  server {
+      listen 12347;
+      mruby_stream_code '
+        if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
+          current_status = Nginx::Stream::Connection.stream_status
+          Nginx::Stream::Connection.stream_status = Nginx::Stream::ABORT
+          Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "current status=#{(current_status == Nginx::Stream::DECLINED) ? "NGX_DECLINED" : current_status} but deny from #{Nginx::Stream::Connection.remote_ip} return NGX_ABORT"
+        end
+      ';
+      proxy_pass dynamic_server1;
+  }
 }
 ```
