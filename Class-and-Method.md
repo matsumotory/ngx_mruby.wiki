@@ -26,6 +26,7 @@
 
 ### ngx_mruby STREAM module(TCP Load Balancing)
 - [Nginx::Stream class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxstream-class)
+- [Nginx::Stream::Connection class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxstreamconnection-class)
 
 ### Extra(commented out in build_config.rb)
 - [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
@@ -625,7 +626,9 @@ http {
 ```
 
 ## Nginx::Stream class
-```
+- example
+
+```ruby
 stream {
   upstream dynamic_server0 {
     server 127.0.0.1:58080;
@@ -679,7 +682,9 @@ Nginx::Stream.module_name #=> "ngx_mruby-stream-module"
 ```
 
 ## Nginx::Stream::Connection class
-```
+- example
+
+```ruby
 stream {
   upstream dynamic_server0 {
     server 127.0.0.1:58080;
@@ -717,7 +722,6 @@ get the upstream configuration via upstream name
 #  }
 c = Nginx::Stream::Connection.new "dynamic_server0"
 ```
-see example
 
 ### Nginx::Stream::Connection#upstream_server
 ```ruby
@@ -728,7 +732,6 @@ see example
 c = Nginx::Stream::Connection.new "dynamic_server0"
 c.upstream_server #=> "127.0.0.1:58080"
 ```
-see example
 
 ### Nginx::Stream::Connection#upstream_server=
 ```ruby
@@ -741,30 +744,6 @@ c.upstream_server #=> "127.0.0.1:58080"
 c.upstream_server = "192.168.0.3:54321"
 ```
 
-see example
-
-
-- example
-
-```nginx
-stream {
-  upstream dynamic_server0 {
-    server 127.0.0.1:58080;
-  }
-
-  server {
-      listen 12346;
-      mruby_stream_code '
-        c = Nginx::Stream::Connection.new "dynamic_server0"
-        c.upstream_server #=> "127.0.0.1:58080"
-        c.upstream_server = "192.168.0.3:54321"
-        Nginx::Stream.log Nginx::Stream::LOG_NOTICE, "dynamic_server0 was changed to 192.168.0.3:54321"
-      ';
-      proxy_pass dynamic_server0;
-  }
-}
-```
-
 ### Nginx::Stream::Connection.stream_status
 get the current stream status
 ```ruby
@@ -773,7 +752,6 @@ if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
 end
 ```
 
-see example
 ### Nginx::Stream::Connection.stream_status=
 ```ruby
 if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
@@ -784,7 +762,6 @@ if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
 end
 ```
 
-see example
 ### Nginx::Stream::Connection.remote_ip
 ```ruby
 if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
@@ -792,10 +769,7 @@ if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
 end
 ```
 
-see example
-
-
-- example
+- access control example
 ```nginx
 stream {
   server {
