@@ -25,6 +25,7 @@
 - [File::Stat Class](https://github.com/ksss/mruby-file-stat)
 
 ### ngx_mruby STREAM module(TCP Load Balancing)
+- [Nginx::Stream class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxstream-class)
 
 ### Extra(commented out in build_config.rb)
 - [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
@@ -708,12 +709,38 @@ stream {
 ```
 
 ### Nginx::Stream::Connection#new
+get the upstream configuration via upstream name
+```ruby
+# == nginx.conf ==
+#   upstream dynamic_server0 {
+#    server 127.0.0.1:58080;
+#  }
+c = Nginx::Stream::Connection.new "dynamic_server0"
+```
 see example
 
 ### Nginx::Stream::Connection#upstream_server
+```ruby
+# == nginx.conf ==
+#   upstream dynamic_server0 {
+#    server 127.0.0.1:58080;
+#  }
+c = Nginx::Stream::Connection.new "dynamic_server0"
+c.upstream_server #=> "127.0.0.1:58080"
+```
 see example
 
 ### Nginx::Stream::Connection#upstream_server=
+```ruby
+# == nginx.conf ==
+#   upstream dynamic_server0 {
+#    server 127.0.0.1:58080;
+#  }
+c = Nginx::Stream::Connection.new "dynamic_server0"
+c.upstream_server #=> "127.0.0.1:58080"
+c.upstream_server = "192.168.0.3:54321"
+```
+
 see example
 
 
@@ -739,10 +766,32 @@ stream {
 ```
 
 ### Nginx::Stream::Connection.stream_status
+get the current stream status
+```ruby
+if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
+  current_status = Nginx::Stream::Connection.stream_status #=> Nginx::Stream::DECLINED
+end
+```
+
 see example
 ### Nginx::Stream::Connection.stream_status=
+```ruby
+if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
+  current_status = Nginx::Stream::Connection.stream_status #=> Nginx::Stream::DECLINED
+  Nginx::Stream::Connection.stream_status = Nginx::Stream::ABORT
+  Nginx::Stream.log Nginx::Stream::LOG_NOTICE, ¥
+    "current status=#{(current_status == Nginx::Stream::DECLINED) ? "NGX_DECLINED" : current_status} but deny from #{Nginx::Stream::Connection.remote_ip} return NGX_ABORT"
+end
+```
+
 see example
 ### Nginx::Stream::Connection.remote_ip
+```ruby
+if Nginx::Stream::Connection.remote_ip == "127.0.0.1"
+  # something access control
+end
+```
+
 see example
 
 
