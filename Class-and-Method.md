@@ -65,7 +65,7 @@ Nginx.echo "hello ngx_mruby world!"
 ```
 is equal to
 ```ruby
-Nginx.rputs "hello ngx_mruby world!¥n"
+Nginx.rputs "hello ngx_mruby world!\n"
 ```
 #### Nginx.return
 return [nginx status code](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-const-for-http-status)
