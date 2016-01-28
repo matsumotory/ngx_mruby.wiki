@@ -108,7 +108,7 @@ http {
   # use markdown on mod_mruby
   conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
 ```
-##### httpd.conf
+##### nginx.conf
 ```nginx
 location ~ \.rb$ {
     mruby_add_handler on;
