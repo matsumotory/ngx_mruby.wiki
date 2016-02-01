@@ -493,7 +493,7 @@ Nginx.echo c.remote_ip # => 8001
 #### Nginx::Var#method_missing
 get nginx variables
 ```ruby
-v = Nginx::Var
+v = Nginx::Var.new
 Nginx.echo "$http_host core variable is #{v.http_host}"
 ```
 
@@ -525,7 +525,7 @@ set nginx variables
 #     proxy_pass http://$backend;
 # }
 
-v = Nginx::Var
+v = Nginx::Var.new
 v.set "backend", "http://192.168.0.9/"
 ```
 
