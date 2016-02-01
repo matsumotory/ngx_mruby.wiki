@@ -79,6 +79,7 @@ mruby_init_worker |init worker process phase|__[http conf]__ write file path in 
 mruby_init_worker_cpde |init worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
 mruby_exit_worker |exit worker process phase|__[http conf]__ write file path in ngxin.conf 
 mruby_exit_worker_cpde |exit worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
+mruby_ssl_handshake_handler_code |ssl handshake phase|__[server conf]__  
 mruby_add_handler|create location configuration phase|__[location conf]__  
 mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
 mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
