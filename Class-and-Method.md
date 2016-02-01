@@ -180,6 +180,43 @@ Nginx::HTTP_SERVICE_UNAVAILABLE|503
 Nginx::HTTP_GATEWAY_TIME_OUT|504
 Nginx::HTTP_INSUFFICIENT_STORAGE|507
 
+## Nginx::SSL Class
+### Method
+#### Nginx::SSL#servername
+
+SNI server name from client
+
+```nginx
+mruby_ssl_handshake_handler_code '
+  ssl = Nginx::SSL.new
+  ssl.certificate = "/path/to/#{ssl.servername}.crt"
+  ssl.certificate_key = "/path/to/#{ssl.servername}.key"
+';
+```
+#### Nginx::SSL#certificate=
+
+set certificate file path for a request
+
+```nginx
+mruby_ssl_handshake_handler_code '
+  ssl = Nginx::SSL.new
+  ssl.certificate = "/path/to/#{ssl.servername}.crt"
+  ssl.certificate_key = "/path/to/#{ssl.servername}.key"
+';
+```
+
+#### Nginx::SSL#certificate_key=
+
+set certificate key file path for a request
+
+```nginx
+mruby_ssl_handshake_handler_code '
+  ssl = Nginx::SSL.new
+  ssl.certificate = "/path/to/#{ssl.servername}.crt"
+  ssl.certificate_key = "/path/to/#{ssl.servername}.key"
+';
+```
+
 ## Nginx::Request Class
 ### Method
 #### Nginx::Request#scheme
