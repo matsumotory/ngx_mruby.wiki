@@ -2,6 +2,7 @@
 ### ngx_mruby HTTP module
 - [Kernel Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-kernel-class)
 - [Nginx Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginx-class)
+- [Nginx::SSL Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxssl-class)
 - [Nginx::Request Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxrequest-class)
 - [Nginx::Server Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxserver-class)
 - [Nginx::Connecntion Class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#wiki-nginxconnection-class)
