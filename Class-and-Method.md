@@ -472,21 +472,21 @@ Nginx.echo c.remote_ip # => 192.168.12.9
 c = Nginx::Connection.new
 
 # $ curl -v http://192.168.12.9:8001/hello?a=1
-Nginx.echo c.remote_ip # => 54430
+Nginx.echo c.remote_port # => 54430
 ```
 #### Nginx::Connection#local_ip
 ```ruby
 c = Nginx::Connection.new
 
 # $ curl -v http://192.168.12.9:8001/hello?a=1
-Nginx.echo c.remote_ip # => 192.168.12.9
+Nginx.echo c.local_ip # => 192.168.12.9
 ```
 #### Nginx::Connection#local_port
 ```ruby
 c = Nginx::Connection.new
 
 # $ curl -v http://192.168.12.9:8001/hello?a=1
-Nginx.echo c.remote_ip # => 8001
+Nginx.echo c.local_port # => 8001
 ```
 ## Nginx::Var Class
 ### Method
