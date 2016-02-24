@@ -98,7 +98,7 @@ $ make
 ##### if you use ngx_mruby stream module
 
 ```
---without-stream_access_module
+--with-stream --without-stream_access_module
 ```
 
 __you must set `--without-stream_access_module` when building nginx__
