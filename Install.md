@@ -41,8 +41,6 @@ server ip: 172.17.0.192: hello ngx_mruby world.
 ```bash
 $ git clone git://github.com/matsumoto-r/ngx_mruby.git
 $ cd ngx_mruby
-$ git submodule init
-$ git submodule update
 ```
 
 - if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/ngx_mruby/blob/master/build_config.rb)
@@ -96,6 +94,14 @@ $ cd ${NGINX_SRC}
 $ ./configure --prefix=/usr/local/nginx --add-module=${NGX_MRUBY_SRC} --add-module=${NGX_MRUBY_SRC}/dependence/ngx_devel_kit --add-module=${SOME_OTHER_MODULE}
 $ make
 ```
+
+##### if you use ngx_mruby stream module
+
+```
+--without-stream_access_module
+```
+
+__you must set `--without-stream_access_module` when building nginx__
 
 ### 3. Install
 ```bash
