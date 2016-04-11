@@ -84,6 +84,9 @@ error.log example
 ```
 2014/03/03 00:07:09 [error] 37667#0: *2 ngx_mruby error!, client: 192.168.12.9, server: localhost, request: "GET /log-test HTTP/1.1", host: "192.168.12.9:8001"
 ```
+#### Nginx.log
+alias of Nginx.errlogger
+
 #### Nginx.module_name
 ```ruby
 Nginx.echo Nginx.module_name #=> ngx_mruby
