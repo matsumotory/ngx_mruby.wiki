@@ -25,7 +25,7 @@
 - [Uname Class](https://github.com/matsumoto-r/mruby-uname)
 - [File::Stat Class](https://github.com/ksss/mruby-file-stat)
 
-### ngx_mruby STREAM module(TCP Load Balancing)
+### ngx_mruby STREAM module(TCP/UDP Load Balancing)
 - [Nginx::Stream class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxstream-class)
 - [Nginx::Stream::Connection class](https://github.com/matsumoto-r/ngx_mruby/wiki/Class-and-Method#nginxstreamconnection-class)
 
