@@ -103,6 +103,23 @@ $ make
 
 __you must set `--without-stream_access_module` when building nginx__
 
+##### if you build with non-system openssl
+
+```sh
+# using configure
+
+$ cd ${NGX_MRUBY_SRC}
+$ curl ftp://ftp.openssl.org/source/openssl-1.0.2g.tar.gz | tar -zx
+$ ./configure --with-ngx-src-root=${NGINX_SRC} --with-ngx-config-opt="--prefix=/usr/local/nginx" --with-openssl-src=$(pwd)/openssl-1.0.2g
+$ make build_mruby
+$ make
+
+# or using build.sh
+
+$ curl ftp://ftp.openssl.org/source/openssl-1.0.2g.tar.gz | tar -zx
+$ sh build.sh --with-openssl-src=$(pwd)/openssl-1.0.2g
+```
+
 ### 3. Install
 ```bash
 $ sudo make install
