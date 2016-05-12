@@ -71,32 +71,32 @@ http {
 }
 ```
 ## ngx_mruby HTTP module Directives
-Derective                    |Hook Phase               |Description
------------------------------|----------------------------|---------------------
-mruby_init |init main configuration phase|__[http conf]__ write file path in ngxin.conf 
-mruby_init_code|init main configuration phase|__[http conf]__ write inline Ruby code in nginx.conf
-mruby_init_worker |init worker process phase|__[http conf]__ write file path in ngxin.conf 
-mruby_init_worker_code |init worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
-mruby_exit_worker |exit worker process phase|__[http conf]__ write file path in ngxin.conf 
-mruby_exit_worker_code |exit worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
-mruby_ssl_handshake_handler_code |ssl handshake phase|__[server conf]__  
-mruby_add_handler|create location configuration phase|__[location conf]__  
-mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
-mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
-mruby_server_rewrite_handler|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write file path in ngxin.conf 
-mruby_server_rewrite_handler_code|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
-mruby_rewrite_handler|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write file path in ngxin.conf 
-mruby_rewrite_handler_code|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_access_handler|NGX_HTTP_ACCESS_PHASE|__[location conf]__ write file path in ngxin.conf 
-mruby_access_handler_code|NGX_HTTP_ACCESS_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_content_handler|NGX_HTTP_CONTENT_PHASE|__[location conf]__ write file path in ngxin.conf 
-mruby_content_handler_code|NGX_HTTP_CONTENT_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_log_handler|NGX_HTTP_LOG_PHASE|__[location conf]__ write file path in ngxin.conf 
-mruby_log_handler_code|NGX_HTTP_LOG_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_set|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write file path in ngxin.conf 
-mruby_set_code|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
-mruby_output_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
-mruby_output_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
+Context | Derective                    |Hook Phase               |Description
+----|-----------------------------|----------------------------|---------------------
+http | mruby_init |init main configuration phase|__[http conf]__ write file path in ngxin.conf 
+http | mruby_init_code|init main configuration phase|__[http conf]__ write inline Ruby code in nginx.conf
+http | mruby_init_worker |init worker process phase|__[http conf]__ write file path in ngxin.conf 
+http | mruby_init_worker_code |init worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
+http | mruby_exit_worker |exit worker process phase|__[http conf]__ write file path in ngxin.conf 
+http | mruby_exit_worker_code |exit worker process phase|__[http conf]__ write inline Ruby code in ngxin.conf 
+server | mruby_ssl_handshake_handler_code |ssl handshake phase|__[server conf]__  
+location | mruby_add_handler|create location configuration phase|__[location conf]__  
+location | mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
+location | mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
+location | mruby_server_rewrite_handler|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write file path in ngxin.conf 
+location | mruby_server_rewrite_handler_code|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
+location | mruby_rewrite_handler|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write file path in ngxin.conf 
+location | mruby_rewrite_handler_code|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
+location | mruby_access_handler|NGX_HTTP_ACCESS_PHASE|__[location conf]__ write file path in ngxin.conf 
+location | mruby_access_handler_code|NGX_HTTP_ACCESS_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
+location | mruby_content_handler|NGX_HTTP_CONTENT_PHASE|__[location conf]__ write file path in ngxin.conf 
+location | mruby_content_handler_code|NGX_HTTP_CONTENT_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
+location | mruby_log_handler|NGX_HTTP_LOG_PHASE|__[location conf]__ write file path in ngxin.conf 
+location | mruby_log_handler_code|NGX_HTTP_LOG_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
+location | mruby_set|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write file path in ngxin.conf 
+location | mruby_set_code|NGX_HTTP_{REWRITE,SERVER_REWRITE}_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
+location | mruby_output_filter|output filter phase|__[location conf]__ write file path in ngxin.conf 
+location | mruby_output_filter_code|output filter phase|__[location conf]__ write inline Ruby code in nginx.conf
 
 
 
