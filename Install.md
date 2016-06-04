@@ -60,6 +60,7 @@ $ cd ngx_mruby
   - mruby-userdata: https://github.com/matsumoto-r/mruby-userdata
   - mruby-onig-regexp: regexp engine
   - mruby-io: https://github.com/iij/mruby-io
+- Notice: If you want to build the ngx_mruby as dynamic module, you should set `-fPIC` flag to build_config. See [build_config_dynamic.rb](https://github.com/matsumoto-r/ngx_mruby/blob/master/build_config_dynamic.rb)
 - __We should implement ngx_mruby/mod_mruby extensions as mrbgems, as possible.__
 - __We recommend the contribute to mruby by implementing mrbgems.__
 
@@ -118,6 +119,36 @@ $ make
 
 $ curl ftp://ftp.openssl.org/source/openssl-1.0.2g.tar.gz | tar -zx
 $ sh build.sh --with-openssl-src=$(pwd)/openssl-1.0.2g
+```
+
+##### Building as a dynamic module
+
+Starting from NGINX 1.9.11, you can also compile this module as a dynamic module, by using the --add-dynamic-module=PATH option instead of --add-module=PATH on the ./configure command line above. And then you can explicitly load the module in your nginx.conf via the [load_module](http://nginx.org/en/docs/ngx_core_module.html#load_module) directive, for example,
+
+```
+load_module /path/to/modules/ngx_http_mruby_module.so;
+```
+
+`build.sh` suppots building as dynamic module by environment value BUILD_DYNAMIC_MODULE.
+
+```sh
+# Default install
+#  download nginx into ./build_dynamic/
+#  build with ngx_mruby into ./build_dynamic/nginx
+
+$ BUILD_DYNAMIC_MODULE=TRUE sh build.sh
+```
+
+To use configure.
+
+```bash
+$ cd ${NGX_MRUBY_SRC}
+$ ./configure --with-ngx-src-root=${NGINX_SRC}
+$ make build_mruby_with_fpic
+$ make generate_gems_config_dynamic
+$ cd ${NGINX_SRC}
+$ ./configure --prefix=/usr/local/nginx --add-dynamic-module=${NGX_MRUBY_SRC} --add-module=${NGX_MRUBY_SRC}/dependence/ngx_devel_kit --add-module=${SOME_OTHER_MODULE}
+$ make
 ```
 
 ### 3. Install
