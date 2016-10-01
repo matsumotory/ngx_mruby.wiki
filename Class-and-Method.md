@@ -220,6 +220,13 @@ mruby_ssl_handshake_handler_code '
 ';
 ```
 
+#### Nginx::SSL.errlogger
+```ruby
+Nginx::SSL.errlogger Nginx::LOG_ERR, "ngx_mruby error!"
+```
+#### Nginx::SSL.log
+alias of Nginx::SSL.errlogger
+
 ## Nginx::Request Class
 ### Method
 #### Nginx::Request#scheme
