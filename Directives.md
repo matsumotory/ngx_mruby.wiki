@@ -84,8 +84,8 @@ server | mruby_ssl_handshake_handler_code |ssl handshake phase|__[server conf]__
 location | mruby_add_handler|create location configuration phase|__[location conf]__  
 location | mruby_post_read_handler|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write file path in ngxin.conf 
 location | mruby_post_read_handler_code|NGX_HTTP_POST_READ_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
-server | mruby_server_rewrite_handler|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write file path in ngxin.conf 
-server | mruby_server_rewrite_handler_code|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
+server, location | mruby_server_rewrite_handler|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write file path in ngxin.conf 
+server, location | mruby_server_rewrite_handler_code|NGX_HTTP_SERVER_REWRITE_PHASE|__[location conf]__  write inline Ruby code in nginx.conf
 location | mruby_rewrite_handler|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write file path in ngxin.conf 
 location | mruby_rewrite_handler_code|NGX_HTTP_REWRITE_PHASE|__[location conf]__ write inline Ruby code in nginx.conf
 location | mruby_access_handler|NGX_HTTP_ACCESS_PHASE|__[location conf]__ write file path in ngxin.conf 
