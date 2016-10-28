@@ -47,8 +47,8 @@ backends[rand(backends.length)]
 server {
   location /proxy {
     mruby_set $backend /path/to/proxy.rb;
+    proxy_pass  http://$backend;
   }
-  proxy_pass  http://$backend;
 }
 ```
 
