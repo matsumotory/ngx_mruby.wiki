@@ -416,9 +416,11 @@ Nginx.echo r.user #=> matsumoto_r
 ##### nginx.conf
 ```ruby
 location /request_body {
+    mruby_enable_read_request_body on;
     mruby_rewrite_handler_code '
       r = Nginx::Request.new
       Nginx.rputs r.body
+      # or Nginx/rputs r.var.request_body
    ';
 }
 ```
