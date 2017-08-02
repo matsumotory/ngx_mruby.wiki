@@ -1,1 +1,1 @@
-# ngx_mruby docs was moved into [ngx_mruby/docs](https://github.com/matsumotory/ngx_mruby/tree/master/docs/]
+ngx_mruby docs was moved into [ngx_mruby/docs](https://github.com/matsumotory/ngx_mruby/tree/master/docs/]
